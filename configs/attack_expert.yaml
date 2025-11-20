@@ -1,0 +1,84 @@
+# -----------------------------
+# 运行时会先根据 env.* 配置实例化并行仿真环境，再在每一步把
+# GetObs() 返回的状态解析为 Multi‑To‑Multi 指挥模型所需的
+# enemies / our_aircrafts 列表，随后调用威胁评估 + NSGA‑II
+# 优化得到动作并下发。
+# -----------------------------
+
+# 指挥/威胁评估模型 提供 .calculate_threat(state) 接口
+threat_model: &threat_model
+  target: expert.evalthreat.Mutilair_to_Mutilair.ThreatModel
+  our_params:
+    angle_params:
+      theta_Rmax: 80
+      theta_Max: 50
+      theta_Maxmin: 30
+    distance_params:
+      D_Rmax: 200
+      D_Mmax: 180
+      D_Mmin: 5
+      D_NZmax: 30
+      D_NZmin: 5
+
+  enemy_params:
+    angle_params:
+      phi_Rmax: 70
+      phi_Max: 40
+      phi_Maxmin: 20
+    distance_params:
+      D_Rmax: 170
+      D_Mmax: 150
+      D_Mmin: 5
+      D_NZmax: 20
+      D_NZmin: 2
+    init_nums: 3
+  speed_params:
+    D_high: 80
+    V_high: 350
+    D_low: 30
+    V_low: 250
+    V_base: 300
+
+#优化包装器，提供 .optimize(state) 接口,该接口调用指挥/威胁评估模型 提供 .calculate_threat(state) 接口
+optimization_module: &optimization_module
+  target: expert.optimize.NSGA.NSGAOptimization
+  situation_module: *threat_model
+  bounds:
+    delta_speed: 40
+    delta_height: 1000
+    delta_heading: 30
+    delta_pos: 50
+    abs_speed: [100, 400]
+    abs_height: [3000, 15000]
+    abs_heading: [0, 360]
+    abs_pos_x: [0, 600]  # 北方向坐标
+    abs_pos_y: [0, 600]   # 东方向坐标
+  optimization_params:
+    pop_size: 50
+    n_gen: 100
+#专家指挥系统，提供 .Process(state) 接口 ,该接口调用优化包装器的optimize(state) 接口
+attack_system:
+  target: expert.attack_expertsystem.ExpertSystem
+  threat_model: *threat_model
+  optimization_module: *optimization_module
+  mode: "behavior_tree"  # 运行模式: "optimization" 或 "behavior_tree"
+
+# 行为树配置参数
+behavior_tree:
+  target_lock_threshold: 2  # 最多几个单位锁定同一目标
+  situation_thresholds:
+    advantage_threshold: 0.2  # 优势态势阈值
+    disadvantage_threshold: 0.1  # 劣势态势阈值
+  support_selection:
+    priority_weights:
+      disadvantage_factor: 3.0  # 劣势态势权重
+      neutral_factor: 1.0       # 中性态势权重
+      threat_factor: 1.0        # 威胁值权重
+      distance_factor: 1.0      # 距离因子权重
+    min_support_priority: 0.5   # 最低支援优先级阈值
+    distance_unit: 100.0        # 距离计算单位（km）
+
+# 帕累托最优解选择策略配置
+# 添加选择策略配置
+selection:
+  strategy: "max_advantage"  # 可选值: dynamic, utopia, first, min_risk, max_advantage

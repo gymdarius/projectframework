@@ -1,0 +1,49 @@
+# 基础配置
+seed: 42
+device: auto
+log_dir: "logs/"
+checkpoint_dir: "checkpoints/"
+
+# 数据加载配置
+data_loader:
+  target: "data_loaders.sequence_loader.SequenceDataLoader"
+  dataset_path: "../expert/data/expert_v1_8×1000.npz"
+  batch_size: 2
+  shuffle: true
+  num_workers: 1
+
+# 模型配置
+model:
+  target: "models.mlp.MLP"
+  hidden_dims: [128, 128]
+  activation: "relu"
+  dropout: 0.2
+  use_batchnorm: true
+
+# 损失函数配置
+loss:
+  target: "torch.nn.MSELoss"
+
+# 优化器配置
+optimizer:
+  target: "torch.optim.Adam"
+  lr: 0.001
+  weight_decay: 0.0001
+
+# 学习率调度器配置
+scheduler:
+  target: "torch.optim.lr_scheduler.StepLR"
+  step_size: 30
+  gamma: 0.1
+
+# 训练参数
+training:
+  epochs: 100
+  checkpoint_interval: 10
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+
+# 训练器配置
+trainer:
+  target: "trainers.base_trainer.BaseTrainer"

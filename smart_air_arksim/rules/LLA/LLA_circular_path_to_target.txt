@@ -1,0 +1,170 @@
+advanced_behavior LLA_circular_path_to_target
+   script_variables
+         double kp_heading = 0.8;         // 航向比例系数
+         double kp_bank = 0.5;            // 滚转比例系数
+         double max_bank = 45.0;          // 最大滚转角(度)
+         double desired_pitch = 0.0;      // 目标俯仰角(水平飞行)
+         double turn_radius_min = 100.0;  // 最小转弯半径(米)
+         double approach_threshold = 500.0; // 接近目标阈值(米)
+         double transition_distance = 4000.0; // 切换到圆周机动的距离(米)
+         double initial_turn_radius = 1500.0; // 初始转弯半径(米)
+         
+         // 目标位置 (纬度, 经度, 海拔)
+         WsfGeoPoint targetLLA = WsfGeoPoint.Construct(-0.3, 0.3, 8000); // 示例值: 30°N, 50°E, 1000m
+         WsfGeoPoint currentPos = WsfGeoPoint();
+         double current_turn_radius ; // 当前转弯半径
+         double dead_zone_heading = 5.0;   // 航向误差死区(度)
+         double last_bank = 0.0;            // 上次滚转角
+         double last_bank_sign = 1.0;       // 滚转方向记忆
+         double required_bank = 0.0;
+         
+         // 新增状态变量
+         int phase = 0;                     // 0=初始直线, 1=圆周机动, 2=再次直线
+         double circle_start_yaw = 0.0;     // 圆周机动开始时的初始航向
+         double last_yaw = 0.0;             // 上一次的航向角
+         double accumulated_yaw_change = 0.0; // 航向角累计变化量
+         bool first_circle_step = true;      // 是否是圆周机动的第一步
+         
+   end_script_variables
+   
+   execute
+         double dist_to_target = PLATFORM.GroundRangeTo(targetLLA); //目标距离
+         double target_bearing = PLATFORM.RelativeAzimuthOf(targetLLA); //目标方位角
+         WsfGeoPoint currentPos = PLATFORM.Location();
+         double current_speed = PLATFORM.Speed();
+         Vec3 current_orientation = PLATFORM.OrientationNED();
+         double current_yaw = current_orientation.X(); // 当前航向
+         double g = 9.81;
+         
+         // 目标接近检查 (所有阶段通用)
+         if (dist_to_target < approach_threshold) {
+            PLATFORM.SetRoll(0.0);
+            PLATFORM.SetPitch(desired_pitch);
+            return Success();
+         }
+         
+         // 计算航向误差 (-180~180度)
+         double yaw_error = target_bearing;
+         if (yaw_error > 180.0) {
+             yaw_error -= 360.0;
+         } else if (yaw_error < -180.0) {
+             yaw_error += 360.0;
+         }
+         
+         // 更新滚转方向记忆 (仅限初始直线阶段)
+         if (phase == 0) {
+             if (Math.Fabs(yaw_error) < dead_zone_heading) {
+                 yaw_error = 0.0;
+             } else if (yaw_error < 0) {
+                 last_bank_sign = -1.0;
+             } else {
+                 last_bank_sign = 1.0;
+             }
+         }
+
+        // ===== 第一阶段：初始直线飞行 =====
+         if (phase == 0) {
+               // 检查是否进入圆周机动
+               if (dist_to_target < transition_distance) {
+                  phase = 1; // 进入圆周机动阶段
+                  circle_start_yaw = current_yaw; // 记录圆周机动开始时的航向
+                  last_yaw = current_yaw; // 初始化上一次航向
+                  accumulated_yaw_change = 0.0; // 重置累计变化量
+                  first_circle_step = true; // 标记为第一步
+                  print("进入圆周机动模式，起始航向: ", circle_start_yaw, "°");
+               } else {
+                  PLATFORM.GoToLocation(targetLLA);
+                  return Running();
+               }
+         }
+         
+         // ===== 第二阶段：圆周机动 =====
+         if (phase == 1) {
+               // 固定转弯半径进行圆周机动
+               current_turn_radius = initial_turn_radius;
+               
+               // 计算圆周机动所需滚转角
+               required_bank = Math.ATan2(current_speed * current_speed, g * current_turn_radius);
+               required_bank *= last_bank_sign; // 使用记忆的方向
+               
+               // 修正后的航向变化量计算
+               if (!first_circle_step) {
+                  // 计算相对于上一次的航向变化
+                  double delta_yaw = current_yaw - last_yaw;
+                  
+                  // 处理航向角跨越±180°边界的情况
+                  if (delta_yaw > 180.0) {
+                     delta_yaw -= 360.0;
+                  } else if (delta_yaw < -180.0) {
+                     delta_yaw += 360.0;
+                  }
+                  
+                  // 累计航向变化量（取绝对值，因为我们只关心转了多少度）
+                  accumulated_yaw_change += Math.Fabs(delta_yaw);
+                  
+               }
+               
+               // 更新上一次航向用于下次计算
+               last_yaw = current_yaw;
+               first_circle_step = false;
+               
+               // 检查是否完成360°圆周机动
+               if (accumulated_yaw_change >= 360.0) {
+                  phase = 2; // 进入第三阶段
+                  print("圆周机动完成，累计航向变化: ", accumulated_yaw_change, "°");
+                  print("进入最终接近阶段");
+               }
+         }
+         
+         // ===== 第三阶段：再次直线飞行 =====
+         if (phase == 2) {
+             PLATFORM.GoToLocation(targetLLA);
+             return Running();
+         }
+         
+         // ===== 滚转角变化率限制 =====
+         double max_delta_bank = 30.0; 
+         if (required_bank - last_bank > max_delta_bank) {
+             required_bank = last_bank + max_delta_bank;
+         } else if (required_bank - last_bank < -max_delta_bank) {
+             required_bank = last_bank - max_delta_bank;
+         }
+         last_bank = required_bank;
+
+         // ===== 物理限制检查 =====
+         double max_bank_by_speed = max_bank;
+         if (current_speed > 1.0) {
+             double tan_value = (current_speed * current_speed) / (g * turn_radius_min);
+             double bank_from_radius_deg = Math.ATan(tan_value) * Math.RAD_PER_DEG();
+             
+             double max_bank_by_g_deg = Math.ACos(1.0/5.0) * Math.RAD_PER_DEG();
+             
+             max_bank_by_speed = Math.Min(
+                Math.Min(bank_from_radius_deg, max_bank_by_g_deg),
+                max_bank
+             );
+             max_bank_by_speed = max_bank_by_speed * Math.DEG_PER_RAD();
+         }
+
+         // 限制滚转角
+         if (required_bank > max_bank_by_speed) {
+             required_bank = max_bank_by_speed;
+         } else if (required_bank < -max_bank_by_speed) {
+             required_bank = -max_bank_by_speed;
+         }
+         
+         // ===== 应用控制指令 =====
+         PLATFORM.SetRoll(required_bank);
+         PLATFORM.SetPitch(desired_pitch);
+         PLATFORM.GoToSpeed(400);  // 保持400米/秒的空速
+         
+         // ===== 调试输出 =====
+         print("阶段: ", phase, " | 距离: ", dist_to_target, "m");
+         print("滚转角: ", required_bank, "° | 速度: ", current_speed, "m/s");
+         print("转弯半径: ", current_turn_radius, "m | 航向累计变化: ", 
+               accumulated_yaw_change, "° / 360°");
+         
+         return Running();
+      end_execute
+
+end_advanced_behavior

@@ -1,0 +1,11 @@
+########################################################################
+Wed Mar 20 15:04:06 2024
+
+Version: 4.0.0
+Compiler: win_1916_64bit_release-hwe
+Wizard threw an unhandled exception.
+Type: std::range_error
+What: bad conversion
+No stacktrace available.
+
+

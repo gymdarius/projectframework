@@ -1,0 +1,54 @@
+########################################################################
+Mon Jul  7 15:36:17 2025
+
+Version: 4.1.0
+Compiler: win_1916_64bit_release-hwe
+Wizard threw a fatal exception.
+Type: ut::HardwareException
+What: Hardware - Read access violation at address 0x0000000000000018.
+Stacktrace:
+     0# 0x7ffb59237e38 (ut::HardwareException::HardwareException) at ??
+     1# 0x7ffb592c31a6 (ut::SetupThreadErrorHandling) at ??
+     2# 0x7ffbaaa4bba5 (_C_specific_handler) at ??
+     3# 0x7ffbaaa42bf7 (is_exception_typeof) at ??
+     4# 0x7ffbaaa42b00 (is_exception_typeof) at ??
+     5# 0x7ffbaaa430df (is_exception_typeof) at ??
+     6# 0x7ffbaaa4c15d (_CxxFrameHandler3) at ??
+     7# 0x7ffb58e64c18 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+     8# 0x7ffbb48928bf (_chkstk) at ??
+     9# 0x7ffbb4842554 (RtlRaiseException) at ??
+    10# 0x7ffbb48913ce (KiUserExceptionDispatcher) at ??
+    11# 0x7ffb589adf02 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    12# 0x7ffb58b0ba7b (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    13# 0x7ffb58c8d716 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    14# 0x7ffb58c8e842 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    15# 0x7ffb57099ef7 (QMetaObject::activate) at ??
+    16# 0x7ffb57b8b408 (QAbstractButton::clicked) at ??
+    17# 0x7ffb57b8b20a (QAbstractButton::click) at ??
+    18# 0x7ffb57c7d69c (QDialog::keyPressEvent) at ??
+    19# 0x7ffb57adea84 (QWidget::event) at ??
+    20# 0x7ffb57ab909d (QApplicationPrivate::notify_helper) at ??
+    21# 0x7ffb57ab6949 (QApplication::notify) at ??
+    22# 0x7ffb57079379 (QCoreApplication::notifyInternal2) at ??
+    23# 0x7ffb57b06e98 (QSizePolicy::QSizePolicy) at ??
+    24# 0x7ffb57ab909d (QApplicationPrivate::notify_helper) at ??
+    25# 0x7ffb57ab8037 (QApplication::notify) at ??
+    26# 0x7ffb57079379 (QCoreApplication::notifyInternal2) at ??
+    27# 0x7ffb574c50c8 (QGuiApplicationPrivate::processKeyEvent) at ??
+    28# 0x7ffb574b0dc2 (QWindowSystemInterface::sendWindowSystemEvents) at ??
+    29# 0x7ffb570c3a39 (QEventDispatcherWin32::processEvents) at ??
+    30# 0x7ffbb423ef5c (CallWindowProcW) at ??
+    31# 0x7ffbb423e684 (DispatchMessageW) at ??
+    32# 0x7ffb570c322b (QEventDispatcherWin32::processEvents) at ??
+    33# 0x7ffb4d85d7d9 (qt_plugin_query_metadata) at ??
+    34# 0x7ffb570756cb (QEventLoop::exec) at ??
+    35# 0x7ffb570782be (QCoreApplication::exec) at ??
+    36# 0x7ffb589d7ca1 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    37# 0x7ffb58b6e864 (wizard::RevisionStore::AnalyzeAddedRemovedFiles) at ??
+    38# 0x7ff7729f1296 (试图访问无效的地址。) at ??
+    39# 0x7ff7729f1404 (试图访问无效的地址。) at ??
+    40# 0x7ff7729f168e (试图访问无效的地址。) at ??
+    41# 0x7ffbb3db7374 (BaseThreadInitThunk) at ??
+    42# 0x7ffbb483cc91 (RtlUserThreadStart) at ??
+
+

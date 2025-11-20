@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: arkservicepy
+Version: 0.1.0
+Summary: ArkService Python Interface
+Author: ArkLiu
+Requires-Python: >=3.6
+Requires-Dist: zmq
+Requires-Dist: protobuf

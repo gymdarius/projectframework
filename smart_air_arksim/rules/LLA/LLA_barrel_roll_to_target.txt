@@ -1,0 +1,91 @@
+advanced_behavior LLA_barrel_roll_to_target
+script_variables
+        // 桶滚机动参数
+        double roll_duration = 36.0;      // 桶滚总时间(秒)
+        double roll_rate = 10;          // 滚转角速度(度/秒)
+        double base_pitch = 0;          // 基础俯仰角(度)
+        double pitch_variation = 30;    // 俯仰变化幅度(度)
+        
+        // 导航参数
+        WsfGeoPoint target_location;     // 目标点坐标
+        double arrival_threshold = 50.0;  // 到达判定阈值(米)
+        
+        // 内部状态变量
+        double start_time;
+        int stage = 0;  // 0=未开始, 1=桶滚中, 2=飞向目标
+    end_script_variables
+    
+    on_initialize
+        // 初始化目标点
+        target_location = WsfGeoPoint.Construct(0.5,0.5,5000);
+        stage = 1;  // 进入桶滚机动阶段
+        start_time = PLATFORM.TimeSinceCreation();
+    end_on_initialize
+    
+    execute
+        // 阶段1: 纯姿态控制桶滚机动
+        if (stage == 1) {
+            double elapsed = PLATFORM.TimeSinceCreation() - start_time;
+            double progress = elapsed / roll_duration; // 0-1
+            
+            if (progress < 1.0) {
+                // 1. 计算当前滚转角（完成360°滚转）
+                double target_roll = Math.Mod(roll_rate * elapsed, 360.0);
+                if (target_roll > 180.0) target_roll -= 360.0;
+                
+                // 2. 计算动态俯仰角（正弦变化模拟桶状路径）
+                double target_pitch = base_pitch + pitch_variation * Math.Sin(360 * progress);
+                
+                // 3. 执行纯姿态控制
+                PLATFORM.SetRoll(target_roll);
+                PLATFORM.SetPitch(target_pitch);
+                print("目标姿态: Roll=", target_roll, "° Pitch=", target_pitch, "°");
+                
+                
+            } else {
+                // 机动结束，重置姿态
+                PLATFORM.SetRoll(0);
+                PLATFORM.SetPitch(base_pitch);
+                stage = 2;  // 进入导航阶段
+                
+            }
+        }
+        
+        // 阶段2: 飞向目标点
+        if (stage == 2) {
+            // 检查是否到达目标
+            double distance = PLATFORM.GroundRangeTo(target_location);
+            
+            if (distance <= arrival_threshold) {
+                return Success();  // 到达目标
+            } else {
+                // 计算目标方位并转向
+               
+                PLATFORM.GoToLocation(target_location);
+                
+                
+                
+            }
+        }
+        // =============== 调试输出 ===============
+        writeln("=============== 机动状态 ===============");
+        if (stage == 1) {
+            print("阶段: 桶滚机动中 ");
+        } else {
+            print("阶段: 飞向目标点");
+        }
+        
+        
+        
+        
+       
+        
+        print("目标距离: ", PLATFORM.GroundRangeTo(target_location), "m");
+       
+        print("=======================================");
+        
+        return Running();
+        
+        
+    end_execute
+end_advanced_behavior

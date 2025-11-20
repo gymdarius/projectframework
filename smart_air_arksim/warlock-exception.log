@@ -1,0 +1,53 @@
+########################################################################
+Sun Sep 21 10:26:03 2025
+
+Version: 4.1.0
+Compiler: win_1916_64bit_release-hwe
+Warlock threw an unhandled exception.
+Type: std::__non_rtti_object
+What: Access violation - no RTTI data!
+No stacktrace available.
+
+
+########################################################################
+Sun Sep 21 10:27:12 2025
+
+Version: 4.1.0
+Compiler: win_1916_64bit_release-hwe
+The simulation threw a fatal exception.
+Type: ut::HardwareException
+What: Hardware - Write access violation at address 0x00000215AD23CC10.
+Stacktrace:
+     0# 0x7ff93dc37e38 (ut::HardwareException::HardwareException) at ??
+     1# 0x7ff93dcc31a6 (ut::SetupThreadErrorHandling) at ??
+     2# 0x7ffa5db2bba5 (_C_specific_handler) at ??
+     3# 0x7ffa5db22bf7 (is_exception_typeof) at ??
+     4# 0x7ffa5db22b00 (is_exception_typeof) at ??
+     5# 0x7ffa5db230df (is_exception_typeof) at ??
+     6# 0x7ffa5db2c15d (_CxxFrameHandler3) at ??
+     7# 0x7ffa63b0796f (_chkstk) at ??
+     8# 0x7ffa63a16397 (RtlWow64GetCurrentCpuArea) at ??
+     9# 0x7ffa63b072ae (KiUserExceptionDispatcher) at ??
+    10# 0x215ad23cc10 (找不到指定的模块。) at ??
+    11# 0x7ff93b146814 (ut::script::Data::ToStringN) at ??
+    12# 0x7ff93b143f7d (ut::script::operator<<) at ??
+    13# 0x7ff93b13c7eb (UtScriptContext::Print) at ??
+    14# 0x7ff93b159a7f (UtScriptExecutor::PrintCallStack) at ??
+    15# 0x7ff93b15bafe (UtScriptExecutor::ScriptException) at ??
+    16# 0x7ff93b144a39 (ut::script::Data::operator*=) at ??
+    17# 0x7ff93b157fde (UtScriptExecutor::Execute_NoDebug) at ??
+    18# 0x7ff93b153cfa (UtScriptExecutor::Execute) at ??
+    19# 0x7ff93b13bfb5 (UtScriptContext::Execute) at ??
+    20# 0x7ff91ae4c3bc (试图访问无效的地址。) at ??
+    21# 0x7ff91ae4d152 (试图访问无效的地址。) at ??
+    22# 0x7ff91ae4cde1 (试图访问无效的地址。) at ??
+    23# 0x7ff91b190257 (试图访问无效的地址。) at ??
+    24# 0x7ff91b1901e2 (试图访问无效的地址。) at ??
+    25# 0x7ff91b18f5ab (试图访问无效的地址。) at ??
+    26# 0x7ff91b19a5ec (试图访问无效的地址。) at ??
+    27# 0x7ff95961a39d (warlock::RunManager::WriteHistory) at ??
+    28# 0x7ff97091eaa0 (QThread::start) at ??
+    29# 0x7ffa62d4e8d7 (BaseThreadInitThunk) at ??
+    30# 0x7ffa639a8d9c (RtlUserThreadStart) at ??
+
+

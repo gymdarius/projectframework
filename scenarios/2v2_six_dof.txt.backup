@@ -1,0 +1,335 @@
+# ****************************************************************************
+# CUI//REL TO USA ONLY
+#
+# The Advanced Framework for Simulation, Integration, and Modeling (AFSIM)
+#
+# The use, dissemination or disclosure of data in this file is subject to
+# limitation or restriction. See accompanying README and LICENSE for details.
+# ****************************************************************************
+
+include_once platforms/lte_fighter.txt
+
+route blue_route
+   position 00:00:36.035n 01:47:21.156e altitude 10000 m msl speed 320 m/s
+   position 00:00:36.035n 01:57:21.156e altitude 10000 m msl speed 320 m/s
+end_route
+
+route red_route
+   position 00:00:36.035n 01:47:21.156w altitude 10000 m msl speed 320 m/s
+   position 00:00:36.035n 01:57:21.156w altitude 10000 m msl speed 320 m/s
+end_route
+
+platform blue_1 SMART_BLUE_FIGHTER_PM6 
+#   indestructible 
+   side blue 
+   commander SELF
+   command_chain IFLITE  SELF
+   command_chain ELEMENT SELF
+
+   six_dof_set_velocity_ned_fps 0 900 0 
+   six_dof_position 0.0 -1.0
+   six_dof_alt 10000 meter
+   six_dof_ned_heading 90 deg
+   six_dof_ned_pitch   0 deg
+   six_dof_ned_roll    0 deg
+   
+   script_variables
+      START_TYPE = "route";
+      RISK_WPN = 0.0;
+      MISSION_TYPE = "SWEEP";
+      ENG_TGT = "";
+      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+      ROUTE.Append("blue_route");
+      WINCHESTER = {-1,-1,-1,-1,-1};
+   end_script_variables
+   
+   edit processor assessment
+      enemy_side    red
+#      enemy_type    RED_FIGHTER_PM6
+#      friendly_type SMART_BLUE_FIGHTER_PM6
+      enemy_type MEDIUM_RANGE_RADAR_MISSILE
+      flight_id     1
+      id_flag       1
+#      mission_task  SWEEP 
+      
+   end_processor    
+end_platform
+
+platform blue_2 SMART_BLUE_FIGHTER_PM6
+#   indestructible 
+   side blue
+   commander blue_1
+   command_chain IFLITE  blue_1
+   command_chain ELEMENT blue_1
+   
+   six_dof_set_velocity_ned_fps 0 900 0 
+   six_dof_position 0.5 -1.0
+   six_dof_alt 10000 meter
+   six_dof_ned_heading 90 deg
+   six_dof_ned_pitch   0 deg
+   six_dof_ned_roll    0 deg
+   
+   script_variables
+      START_TYPE = "route";
+      RISK_WPN = 0.0;
+      MISSION_TYPE = "SWEEP";
+      ENG_TGT = "";
+      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+      ROUTE.Append("blue_route");
+      WINCHESTER = {-1,-1,-1,-1,-1};
+   end_script_variables
+
+   edit processor assessment
+      enemy_side    red
+      #enemy_type    RED_FIGHTER_PM6
+      friendly_type SMART_BLUE_FIGHTER_PM6
+       enemy_type MEDIUM_RANGE_RADAR_MISSILE
+      flight_id     1
+      id_flag       2
+      mission_task  SWEEP 
+   end_processor  
+ 
+end_platform
+#
+#platform blue_3 SMART_BLUE_FIGHTER_PM6
+##   indestructible 
+#   side blue
+#   commander blue_1
+#   command_chain IFLITE  blue_1
+#   command_chain ELEMENT blue_1
+#   
+#   six_dof_set_velocity_ned_fps 0 900 0 
+#   six_dof_position 1.0 -1.0
+#   six_dof_alt 10000 meter
+#   six_dof_ned_heading 90 deg
+#   six_dof_ned_pitch   0 deg
+#   six_dof_ned_roll    0 deg
+#   
+#   script_variables
+#      START_TYPE = "route";
+#      RISK_WPN = 0.0;
+#      MISSION_TYPE = "SWEEP";
+#      ENG_TGT = "";
+#      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+#      ROUTE.Append("blue_route");
+#      WINCHESTER = {-1,-1,-1,-1,-1};
+#   end_script_variables
+#
+#   edit processor assessment
+#      enemy_side    red
+#      #enemy_type    RED_FIGHTER_PM6
+#      friendly_type SMART_BLUE_FIGHTER_PM6
+#       enemy_type MEDIUM_RANGE_RADAR_MISSILE
+#      flight_id     1
+#      id_flag       2
+#      mission_task  SWEEP 
+#   end_processor  
+# 
+#end_platform
+#
+#platform blue_4 SMART_BLUE_FIGHTER_PM6
+##   indestructible 
+#   side blue
+#   commander blue_1
+#   command_chain IFLITE  blue_1
+#   command_chain ELEMENT blue_1
+#   
+#   six_dof_set_velocity_ned_fps 0 900 0 
+#   six_dof_position 1.5 -1.0
+#   six_dof_alt 10000 meter
+#   six_dof_ned_heading 90 deg
+#   six_dof_ned_pitch   0 deg
+#   six_dof_ned_roll    0 deg
+#   
+#   script_variables
+#      START_TYPE = "route";
+#      RISK_WPN = 0.0;
+#      MISSION_TYPE = "SWEEP";
+#      ENG_TGT = "";
+#      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+#      ROUTE.Append("blue_route");
+#      WINCHESTER = {-1,-1,-1,-1,-1};
+#   end_script_variables
+#
+#   edit processor assessment
+#      enemy_side    red
+##      enemy_type    RED_FIGHTER_PM6
+#      friendly_type SMART_BLUE_FIGHTER_PM6
+#      enemy_type MEDIUM_RANGE_RADAR_MISSILE
+#      flight_id     1
+#      id_flag       2
+#      mission_task  SWEEP 
+#   end_processor  
+# 
+#end_platform
+#platform red_1 SMART_BLUE_FIGHTER_PM6 
+#   side red
+#   commander SELF
+#   command_chain IFLITE  SELF
+#   command_chain ELEMENT SELF
+#   
+#   six_dof_set_velocity_ned_fps 0 -900 0
+#   six_dof_position 0.0 3.0
+#   six_dof_alt 10000 meter
+#   six_dof_ned_heading -90 deg
+#   
+#   script_variables
+#      START_TYPE = "route";
+#      RISK_AVRS = 1.0;
+#      RISK_WPN = 1.0;
+#      DOR = 40*MATH.M_PER_NM();
+#      MISSION_TYPE = "SWEEP";
+#      ENG_TGT = "";
+#      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+#      ROUTE.Append("red_route");
+#      WINCHESTER = {-1,-1,-1,-1,-1};
+#   end_script_variables
+#  
+#   edit processor assessment
+#      enemy_side    blue
+#      enemy_type    SMART_BLUE_FIGHTER_PM6
+#      friendly_type RED_FIGHTER_PM6
+#      flight_id     202
+#      id_flag       1
+#      mission_task  SWEEP 
+#   end_processor   
+#end_platform
+
+platform red_1 RED_FIGHTER_PM6
+   side red
+   commander SELF
+   command_chain IFLITE  SELF
+   command_chain ELEMENT SELF
+   
+   six_dof_set_velocity_ned_fps 0 -900 0 
+   six_dof_position 0.0 0.5
+   six_dof_alt 10000 m
+   six_dof_ned_heading -90 deg
+   six_dof_ned_pitch   0 deg
+   six_dof_ned_roll    0 deg
+   
+   script_variables
+      START_TYPE = "route";
+      RISK_AVRS = 1.0;
+      RISK_WPN = 1.0;
+      DOR = 40*MATH.M_PER_NM();
+      MISSION_TYPE = "SWEEP";
+      ENG_TGT = "";
+      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+      ROUTE.Append("red_route");
+      WINCHESTER = {-1,-1,-1,-1,-1};
+   end_script_variables
+  
+   edit processor assessment
+      enemy_side    blue
+      enemy_type    SMART_BLUE_FIGHTER_PM6
+      friendly_type RED_FIGHTER_PM6
+      flight_id     202
+      id_flag       1
+      mission_task  SWEEP 
+   end_processor   
+end_platform
+
+platform red_2 RED_FIGHTER_PM6
+   side red
+   commander red_1
+   command_chain IFLITE  red_1
+   command_chain ELEMENT red_1
+   
+   six_dof_set_velocity_ned_fps 0 -900 0
+   six_dof_position .5 1.0
+   six_dof_alt 10000 m
+   six_dof_ned_heading -90 deg
+   six_dof_ned_pitch   0 deg
+   six_dof_ned_roll    0 deg
+   
+   script_variables
+      START_TYPE = "route";
+      RISK_AVRS = 1.0;
+      RISK_WPN = 1.0;
+      DOR = 40*MATH.M_PER_NM();
+      MISSION_TYPE = "SWEEP";
+      ENG_TGT = "";
+      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+      ROUTE.Append("red_route");
+      WINCHESTER = {-1,-1,-1,-1,-1};
+   end_script_variables
+     
+   edit processor assessment
+      enemy_side    blue
+      enemy_type    SMART_BLUE_FIGHTER_PM6
+      friendly_type RED_FIGHTER_PM6
+      flight_id     202
+      id_flag       2
+      mission_task  SWEEP 
+   end_processor   
+end_platform
+#
+#platform red_3 RED_FIGHTER_PM6
+#   side red
+#   commander red_1
+#   command_chain IFLITE  red_1
+#   command_chain ELEMENT red_1
+#   
+#   six_dof_set_velocity_ned_fps 0 -900 0
+#   six_dof_position 1.0 1.0
+#   six_dof_alt 10000 m
+#   six_dof_ned_heading -90 deg
+#   six_dof_ned_pitch   0 deg
+#   six_dof_ned_roll    0 deg
+#   
+#   script_variables
+#      START_TYPE = "route";
+#      RISK_AVRS = 1.0;
+#      RISK_WPN = 1.0;
+#      DOR = 40*MATH.M_PER_NM();
+#      MISSION_TYPE = "SWEEP";
+#      ENG_TGT = "";
+#      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+#      ROUTE.Append("red_route");
+#      WINCHESTER = {-1,-1,-1,-1,-1};
+#   end_script_variables
+#     
+#   edit processor assessment
+#      enemy_side    blue
+#      enemy_type    SMART_BLUE_FIGHTER_PM6
+#      friendly_type RED_FIGHTER_PM6
+#      flight_id     202
+#      id_flag       2
+#      mission_task  SWEEP 
+#   end_processor   
+#end_platform
+#platform red_4 RED_FIGHTER_PM6
+#   side red
+#   commander red_1
+#   command_chain IFLITE  red_1
+#   command_chain ELEMENT red_1
+#   
+#   six_dof_set_velocity_ned_fps 0 -900 0
+#   six_dof_position 1.5 1.0
+#   six_dof_alt 10000 m
+#   six_dof_ned_heading -90 deg
+#   six_dof_ned_pitch   0 deg
+#   six_dof_ned_roll    0 deg
+#   
+#   script_variables
+#      START_TYPE = "route";
+#      RISK_AVRS = 1.0;
+#      RISK_WPN = 1.0;
+#      DOR = 40*MATH.M_PER_NM();
+#      MISSION_TYPE = "SWEEP";
+#      ENG_TGT = "";
+#      RPEAK_LOC ={1.0,0.8,0.95,1.0,1.0};
+#      ROUTE.Append("red_route");
+#      WINCHESTER = {-1,-1,-1,-1,-1};
+#   end_script_variables
+#     
+#   edit processor assessment
+#      enemy_side    blue
+#      enemy_type    SMART_BLUE_FIGHTER_PM6
+#      friendly_type RED_FIGHTER_PM6
+#      flight_id     202
+#      id_flag       2
+#      mission_task  SWEEP 
+#   end_processor   
+#end_platform

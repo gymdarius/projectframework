@@ -1,0 +1,238 @@
+advanced_behavior LLA_immelmann_to_target
+   script_variables
+        // 机动参数
+        double roll_rate = 30.0;          // 滚转角速度(度/秒)
+        double pitch_rate = 5.0;         // 俯仰角速度(度/秒)
+        double approach_threshold = 100.0; // 接近目标阈值(米)
+        double max_pitch_angle = 90.0;   // 最大俯仰角度(度)
+        WsfGeoPoint targetLLA = WsfGeoPoint(); // 目标位置(LLA)
+        
+        // 状态变量
+        int maneuver_phase = 0;   // 机动阶段: 
+                                 // 0=初始, 
+                                 // 1=滚转阶段, 
+                                 // 2=俯仰阶段, 
+                                 // 3=完成阶段
+        int maneuver_type = 0;    // 机动类型: 
+                                 // 1=下倒转(Split-S), 
+                                 // 2=上倒转(Immelmann)
+        double start_time = -1.0; // 行为开始时间
+        double initial_yaw = 0.0; // 初始航向
+        double initial_alt = 0.0; // 初始高度
+        double target_roll = 0.0; // 目标滚转角
+        double target_pitch = 0.0; // 目标俯仰角
+        double last_time = 0.0;   // 上一帧时间
+        double dt = 0.0;          // 时间步长
+        bool pitch_reversing = false; // 俯仰是否正在反向
+   end_script_variables
+   
+   execute
+        // 获取当前时间
+        double current_time = PLATFORM.TimeSinceCreation();
+        // 计算时间步长
+        if (last_time > 0) {
+            dt = current_time - last_time;
+        } else {
+            dt = 0.1;
+        }
+        last_time = current_time;
+        
+        // 获取当前状态
+        Vec3 current_orientation = PLATFORM.OrientationNED();
+        double current_yaw = current_orientation.X();   // 偏航角(度)
+        double current_pitch = current_orientation.Y(); // 俯仰角(度)
+        double current_roll = current_orientation.Z();  // 滚转角(度)
+        WsfGeoPoint currentPos = PLATFORM.Location();
+        double current_alt = currentPos.Altitude();
+        double current_speed = PLATFORM.Speed();
+        
+        // 使用新API计算目标点距离信息
+        double ground_range = 0; // 地面距离
+        double down_range = 0;   // 前向距离
+        double alt_diff = 0;     // 高度差
+        
+        // 如果是第一次执行，初始化状态
+        if (start_time < 0) {
+            start_time = current_time;
+            // 设置目标位置为LLA坐标
+            targetLLA = WsfGeoPoint.Construct(28.2, 120, 4000); // 示例值
+            // 使用新API计算目标点距离信息
+            down_range = PLATFORM.DownRangeTo(targetLLA);     // 前向距离
+            alt_diff = targetLLA.Altitude() - current_alt;    // 高度差
+            
+            // 获取初始状态
+            initial_yaw = current_yaw;
+            initial_alt = current_alt;
+            
+            // 使用新API确定机动类型
+            if (down_range < 0) {
+                // 目标在后方 (down_range < 0)
+                if (alt_diff > 0) {
+                    maneuver_type = 2; // Immelmann (上倒转) - 目标在上方
+                    print("目标在上后方(前向距离:", down_range, "m, 高度差:", alt_diff, "m)，执行Immelmann机动");
+                } else {
+                    maneuver_type = 1; // Split-S (下倒转) - 目标在下方
+                    print("目标在下后方(前向距离:", down_range, "m, 高度差:", alt_diff, "m)，执行Split-S机动");
+                }
+            } else {
+                // 目标在前方 (down_range >= 0)
+                maneuver_phase = 3;
+                print("目标在前方(前向距离:", down_range, "m)，直接飞向目标点");
+            }
+            
+            if (down_range < 0) {
+                maneuver_phase = 1; // 进入机动第一阶段
+                pitch_reversing = false;
+            }
+        }
+        
+        // 更新距离信息
+        ground_range = PLATFORM.GroundRangeTo(targetLLA);
+        down_range = PLATFORM.DownRangeTo(targetLLA);
+        alt_diff = targetLLA.Altitude() - current_alt;
+        
+        // 阶段1: 滚转阶段
+        if (maneuver_phase == 1)
+        {
+        
+            // 设置目标滚转角
+            target_roll = 180.0; // 两种机动都滚转180度
+            
+            // 计算滚转角误差
+            double roll_error = target_roll - current_roll;
+            // 调整到最短路径
+            if (roll_error > 180) roll_error -= 360;
+            else if (roll_error < -180) roll_error += 360;
+            
+            // 应用滚转控制
+            if (Math.Fabs(roll_error) < roll_rate * dt) 
+            {
+                PLATFORM.SetRoll(target_roll);
+                // 检查是否完成滚转
+                if (Math.Fabs(roll_error) < 5.0) 
+                {
+                    maneuver_phase = 2; // 进入俯仰阶段
+                    if(maneuver_type == 1) print("滚转完成，开始俯冲" );
+                    else print("滚转完成，开始拉起" );
+                    
+                    // 设置初始俯仰目标
+                    if(maneuver_type == 1) target_pitch = -max_pitch_angle;
+                    else target_pitch = max_pitch_angle;
+
+                }
+            } 
+            else 
+            {
+                double roll_direction;
+                if(roll_error > 0) roll_direction = 1.0 ;
+                else roll_direction = -1.0;
+                PLATFORM.SetRoll(current_roll + roll_direction * roll_rate * dt);
+            }
+            
+            // 保持水平飞行
+            PLATFORM.SetPitch(0.0);
+        }
+        
+            // 阶段2: 俯仰阶段
+            if (maneuver_phase == 2) 
+            {
+               
+               
+               // Split-S机动（下压：0°→-90°→0°）
+               if (maneuver_type == 1) 
+               {
+                  if (!pitch_reversing) 
+                  {
+                        // 第一阶段：下压到-90°
+                        double new_pitch = current_pitch - pitch_rate * dt;
+                        if (new_pitch <= -88.0) 
+                        {
+                           new_pitch = -91.0;
+                           pitch_reversing = true; // 开始回升
+                        }
+                        PLATFORM.SetPitch(new_pitch);
+                  } 
+                  else 
+                  {
+                        // 第二阶段：从-90°回升到0°
+                        double new_pitch = current_pitch + pitch_rate * dt;
+                        if (new_pitch >= 0.0) 
+                        {
+                           new_pitch = 0.0;
+                           maneuver_phase = 3; // 完成机动
+                           print("Split-S机动完成");
+                        }
+                        PLATFORM.SetPitch(new_pitch);
+                  }
+               }
+               // Immelmann机动（拉升：0°→90°→0°） 
+               else 
+               {
+                  if (!pitch_reversing) 
+                  {
+                        // 第一阶段：拉升到90°
+                        double new_pitch = current_pitch + pitch_rate * dt;
+                        if (new_pitch >= 88.0) 
+                        {
+                           new_pitch = 91.0;
+                           pitch_reversing = true; // 开始下降
+                        }
+                        PLATFORM.SetPitch(new_pitch);
+                  } 
+                  else 
+                  {
+                        // 第二阶段：从90°下降到0°
+                        double new_pitch = current_pitch - pitch_rate * dt;
+                        if (new_pitch <= 0.0) 
+                        {
+                           new_pitch = 0.0;
+                           maneuver_phase = 3; // 完成机动
+                           print("Immelmann机动完成");
+                        }
+                        PLATFORM.SetPitch(new_pitch);
+                  }
+               }
+            }
+
+         
+        // 阶段3: 向目标点移动
+        if (maneuver_phase == 3) {
+            
+            
+            // 使用GoToLocation飞向目标点
+            PLATFORM.GoToLocation(targetLLA);
+            
+            // 目标接近检查
+            if (ground_range < approach_threshold && Math.Fabs(alt_diff) < approach_threshold) {
+                print("已到达目标点");
+                return Success();
+            }
+        }
+        
+        // 保持适当速度
+        PLATFORM.GoToSpeed(350);
+        
+        // 调试信息
+        print("=============== 机动状态 ===============");
+        if(maneuver_type == 1) 
+        {
+            print("阶段: ", maneuver_phase, " | 类型: Split-S");
+        }
+        else if(maneuver_type == 2) 
+        {
+            print("阶段: ", maneuver_phase, " | 类型: Immelmann");
+        }
+        else
+        {
+            print("阶段: ", maneuver_phase, " | 类型: 无机动 ");
+        }
+        print("姿态 - 当前: Yaw=", current_yaw, "° Pitch=", current_pitch, "° Roll=", current_roll, "°");
+        print("目标姿态: Roll=", target_roll, "° Pitch=", target_pitch, "°");
+        print("位置: 高度=", current_alt, "m | 速度: ", current_speed, "m/s");
+        print("初始航向: ", initial_yaw, "° | 当前航向: ", current_yaw, "°");
+        print("距离信息: 地面距离=", ground_range, "m | 前向距离=", down_range, "m | 高度差=", alt_diff, "m");
+        print("=======================================");
+        
+        return Running();
+   end_execute
+end_advanced_behavior

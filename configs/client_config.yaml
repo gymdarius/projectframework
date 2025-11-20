@@ -1,0 +1,36 @@
+# =================================
+# 客户端配置文件模板
+# =================================
+
+# 网络通信配置
+network:
+  server_host: '127.0.0.1'
+  server_port: 65432
+  reconnect_attempts: 5
+  reconnect_interval: 2.0  # 重连间隔（秒）
+
+# 决策系统配置
+decision_system:
+  # 决策模式选择:
+  # "expert_system" - 使用专家系统
+  # "neural_network" - 使用TD3强化学习模型
+  mode: "expert_system"
+  
+  # 专家系统配置
+  expert_system:
+    config_path: "configs/generators.yaml"   
+  
+
+# 客户端身份配置
+client_identity:
+  aircraft_id: "blue_1"  # 默认ID，运行时会被覆盖
+
+# 日志配置
+logging:
+  level: "INFO"
+  save_path: "logs/client_{aircraft_id}.log"
+
+# 性能配置
+performance:
+  process_timeout: 5.0    # 决策处理超时（秒）
+  state_buffer_size: 10   # 状态缓存大小

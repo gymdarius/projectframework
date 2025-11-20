@@ -1,0 +1,12 @@
+# Qt Designer 项目依赖
+
+# 核心依赖
+PyQt5>=5.15.0
+
+# Windows环境下的硬件监控依赖
+psutil>=5.8.0; sys_platform == "win32"
+
+# 可选依赖（用于开发）
+# pytest>=6.0.0
+# black>=21.0.0
+# flake8>=3.9.0

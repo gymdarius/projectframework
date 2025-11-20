@@ -1,0 +1,958 @@
+syntax = "proto3";
+
+package zmq_observer;
+// ---------------------------------------------
+// 基础数据类型/结构定义
+// ---------------------------------------------
+// 3维向量--双精度
+message Vec3d {
+   double x = 1;
+   double y = 2;
+   double z = 3;
+}
+// 3维向量--单精度
+message Vec3f {
+   float x = 1;
+   float y = 2;
+   float z = 3;
+}
+// 2维向量--双精度
+message Vec2d {
+   double x = 1;
+   double y = 2;
+}
+// 2维向量--单精度
+message Vec2f {
+   float x = 1;
+   float y = 2;
+}
+// 颜色
+message Color {
+   uint32 red   = 1;
+   uint32 green = 2;
+   uint32 blue  = 3;
+   uint32 alpha = 4;
+}
+// 空间域
+enum SpatialDomain {
+   unknown    = 0;
+   land       = 1;
+   air        = 2;
+   surface    = 3;
+   subsurface = 4;
+   space      = 5;
+}
+// 部件类型
+enum PartType {
+   sensor    = 0;
+   mover     = 1;
+   comm      = 2;
+   processor = 3;
+   weapon    = 4;
+   visual    = 5;
+}
+// 实体状态
+message EntityState {
+   uint32 platformIndex   = 1;
+   Vec3d  locationWCS     = 2;
+   Vec3f  velocityWCS     = 3;
+   Vec3f  accelerationWCS = 4;
+   Vec3f  orientationWCS  = 5;
+}
+// 指挥链
+message CommandChain {
+   string name      = 1;
+   string commander = 2;
+}
+// 协方差
+message Covariance {
+   uint32         rowCount = 1;
+   uint32         colCount = 2;
+   repeated float values   = 3;
+}
+// 航迹ID
+message TrackId {
+   int32  localTrackNumber = 1;
+   string owner = 2;
+}
+// 航迹
+message Track {
+   TrackId       trackId           = 1;
+   float         startTime         = 2;
+   float         updateTime        = 3;
+   uint32        originatorIndex   = 4;
+   string        sensorName        = 5;
+   string        sensorMode        = 6;
+   int32         updateCount       = 7;
+   Vec3d         originatorWCS     = 8;
+   Vec3d         locationWCS       = 9;
+   Vec3f         velocityWCS       = 10;
+   float         range             = 11;
+   float         rangeError        = 12;
+   float         bearing           = 13;
+   float         bearingError      = 14;
+   float         elevation         = 15;
+   float         elevationError    = 16;
+   float         rangeRate         = 17;
+   float         rangeRateError    = 18;
+   float         trackQuality      = 19;
+   float         signalToNoise     = 21;
+   float         pixelCount        = 22;
+   SpatialDomain spatialDomain     = 23;
+   Covariance    stateCovariance   = 24;
+   uint32        targetIndex       = 25;
+   string        side              = 26;
+   string        typeName          = 27;
+}
+// 视野
+message FieldOfView {
+   int32          shape  = 1;
+   repeated Vec2f points = 2;
+}
+// 波束定义
+message BeamDefinition {
+   int32       beamId       = 1;
+   float       r0_range     = 2;
+   int32       r0_rangeType = 3;
+   float       minRange     = 4;
+   float       maxRange     = 5;
+   int32       stabilized   = 6;
+   float       tilt         = 7;
+   FieldOfView fov          = 8;
+}
+// 平局/对局配对？
+message DrawPair {
+   float threshold = 1;
+   float draw      = 2;
+}
+// ---------------------------------------------
+// 仿真相关
+// ---------------------------------------------
+// 仿真--状态改变
+message MsgSimStateChanged {
+   // 状态
+   enum State {
+      unknown   = 0;
+      started   = 100;
+      paused    = 101;
+      resumed   = 102;
+      completed = 199;
+   }
+   float simTime = 1;
+   State state   = 2;
+}
+// ---------------------------------------------
+// wsf
+// ---------------------------------------------
+// 实体状态
+message MsgEntityState {
+   float       simTime = 1;
+   EntityState state   = 2;
+}
+// 平台信息
+message MsgPlatformInfo {
+   float                 simTime       = 1;
+   uint32                platformIndex = 2;
+   string                name          = 3;
+   repeated string       types         = 4;
+   string                side          = 5;
+   string                icon          = 6;
+   string                marking       = 7;
+   SpatialDomain         spatialDomain = 8;
+   repeated CommandChain commandChains = 9;
+   repeated string       categories    = 10;
+}
+// 平台状态
+message MsgPlatformStatus {
+   float  simTime       = 1;
+   uint32 platformIndex = 2;
+   bool   broken        = 3;
+   bool   removed       = 4;
+}
+// 部件状态
+message MsgPartStatus {
+   float    simTime       = 1;
+   uint32   platformIndex = 2;
+   string   partName      = 3;
+   PartType partType      = 4;
+   bool     on            = 5;
+   bool     broken        = 6;
+   bool     disabled      = 7;
+}
+// 评论
+message MsgComment {
+   float  simTime       = 1;
+   string text          = 2;
+   uint32 platformIndex = 3;
+}
+// 本地航迹--创建
+message MsgLocalTrackCreated {
+   float   simTime     = 1;
+   uint32  ownerIndex  = 2;
+   TrackId trackId     = 3;
+   uint32  targetIndex = 4;
+   // Followed by MsgLocalTrackUpdate if track information is requested
+}
+// 本地航迹--更新
+message MsgLocalTrackUpdate {
+   float  simTime    = 1;
+   uint32 ownerIndex = 2;
+   Track  track      = 3;
+}
+// 本地航迹--丢弃/终止
+message MsgLocalTrackDrop {
+   float   simTime     = 1;
+   uint32  ownerIndex  = 2;
+   TrackId trackId     = 3;
+   uint32  targetIndex = 4;
+}
+// 传感器--模式改变
+message MsgSensorModeChange {
+   float  simTime       = 1;
+   uint32 platformIndex = 2;
+   string sensorName    = 3;
+   string modeName      = 4;
+   bool   activate      = 5;
+}
+// 传感器--侦察/发现试图
+message MsgDetectAttempt {
+   // 电磁交互
+   message EM_Interaction {
+      // 相对数据
+      message RelativeData {
+         float range             = 1;
+         float trueAzimuth       = 2;
+         float trueElevation     = 3;
+         float apparentAzimuth   = 4;
+         float apparentElevation = 5;
+      }
+      // 波束数据
+      message BeamData {
+         float azimuth   = 1;
+         float elevation = 2;
+         float gain      = 3;
+      }
+      // 状态
+      message Status {
+         bool rcvrRangeLimits    = 1;
+         bool rcvrAltitudeLimits = 2;
+         bool rcvrAngleLimits    = 3;
+         bool rcvrHorizonMasking = 4;
+         bool rcvrTerrainMasking = 5;
+         bool xmtrRangeLimits    = 6;
+         bool xmtrAltitudeLimits = 7;
+         bool xmtrAngleLimits    = 8;
+         bool xmtrHorizonMasking = 9;
+         bool xmtrTerrainMasking = 10;
+         bool signalLevel        = 11;
+      }
+
+      Status status                             = 1;
+
+      Vec3d xmtrWCS                             = 2;
+      Vec3d rcvrWCS                             = 3;
+      Vec3d targetWCS                           = 4;
+
+      // Valid on when interacting with a rcvr
+      RelativeData rcvrToTarget                 = 5;
+      RelativeData targetToRcvr                 = 6;
+
+      // Valid only when a interacting with a xmtr
+      RelativeData xmtrToTarget                 = 7;
+      RelativeData targetToXmtr                 = 8;
+
+      // for one-way transmitter-receiver interactions only:
+      RelativeData xmtrToRcvr                   = 9;
+      RelativeData rcvrToXmtr                   = 10;
+
+      BeamData     rcvrBeam                     = 11;
+      BeamData     xmtrBeam                     = 12;
+
+      // Masking factor: 1 if not set
+      float        maskingFactor                = 13;
+      // Signature: 0 if not used or computed
+      float        infraredSignature            = 14;
+      float        infraredSignatureAzimuth     = 15;
+      float        infraredSignatureElevation   = 16;
+
+      float        radarSignature               = 17;
+      float        radarSignatureAzimuth        = 18;
+      float        radarSignatureElevation      = 19;
+
+      float        opticalSignature             = 20;
+      float        opticalSignatureAzimuth      = 21;
+      float        opticalSignatureElevation    = 22;
+
+      float        opticalReflectivity          = 23;
+      float        transmittedPower             = 24;
+      float        powerDensityAtTarget         = 25;
+      float        receivedPower                = 26;
+      float        rcvrNoisePower               = 27;
+      float        clutterPower                 = 28;
+      float        interferencePower            = 29;
+      float        signalToNoise                = 30;
+      float        propagationFactor            = 31;
+      float        absorbtionFactor             = 32;
+      float        detectionThreshold           = 33;
+      float        pixelCount                   = 34;
+      float        zoneAttenuationFactor        = 35;
+   }
+   float          simTime             = 1;
+   uint32         sensorPlatformIndex = 2;
+   string         sensorName          = 3;
+   uint32         targetPlatformIndex = 4;
+   // beam: 0 if not provided
+   int32          beam                = 5;
+   // Error terms: 0 if not provided
+   float          rangeError          = 6;
+   float          azimuthError        = 7;
+   float          elevationError      = 8;
+   float          rangeRateError      = 9;
+
+   float          pd                  = 10;
+   float          requiredPd          = 11;
+   string         reportedSide        = 12;
+   string         reportedType        = 13;
+   EM_Interaction interaction         = 14;
+}
+// 绘制指令
+message MsgDrawCommand {
+   // 顶点类型
+   enum VertexType {
+      unset_vertex  = 0;
+      absolute_wcs  = 1;
+      relative_zero = 2;
+      relative_ecs  = 3;
+      relative_ned  = 4;
+      relative_ss   = 5;
+   }
+   // 顶点
+   message Vertex {
+      VertexType typeId                = 1;
+      uint32     relativePlatformIndex = 2;
+      Vec3f      xyz                   = 3;
+   }
+   // 绘制类型
+   enum DrawType {
+      line          = 0;
+      point         = 1;
+      icon          = 2;
+      ellipse       = 3;
+      erase         = 4;
+      ellipsoid     = 5;
+      quadrilateral = 6;
+      text          = 7;
+      timer         = 8;
+   }
+   // 绘制项
+   message Item {
+      DrawType drawType    = 1;
+      uint32   id          = 2;
+      uint32   color       = 3;
+      float    duration    = 4;
+      uint32   drawSize    = 5;
+      // Line style
+      uint32   drawStyle   = 6;
+      // ellipse mode
+      uint32   drawStyle2  = 7;
+      Vec3f    orientation = 8;
+      Vec3f    axis        = 9;
+      // Text is icon name or text to draw
+      string   text        = 10;
+      Vertex   vertex1     = 11;
+      Vertex   vertex2     = 12;
+      Vertex   vertex3     = 13;
+      Vertex   vertex4     = 14;
+   }
+   float         simTime = 1;
+   repeated Item items   = 2;
+   string        layer   = 3;
+}
+// 通讯--消息接收
+message MsgMessageReceived {
+   float  simTime           = 1;
+   uint32 xmtrPlatformIndex = 2;
+   string xmtrCommName      = 3;
+   uint32 rcvrPlatformIndex = 4;
+   string rcvrCommName      = 5;
+   string messageType       = 6;
+   string messageSubType    = 7;
+   int32  messageSize       = 8;
+   uint32 serialNumber      = 9;
+}
+// 通讯--消息传输
+message MsgMessageTransmitted {
+   float  simTime           = 1;
+   uint32 xmtrPlatformIndex = 2;
+   string xmtrCommName      = 3;
+   uint32 rcvrPlatformIndex = 4;
+   string messageType       = 5;
+   string messageSubType    = 6;
+   int32  messageSize       = 7;
+   uint32 serialNumber      = 8;
+}
+// 传感器--侦查/发现改变
+message MsgSensorDetectionChange {
+   float  simTime     = 1;
+   uint32 ownerIndex  = 2;
+   string sensorName  = 3;
+   uint32 targetIndex = 4;
+   bool   detected    = 5;
+}
+// 传感器--航迹创建
+message MsgSensorTrackCreated {
+   float  simTime      = 1;
+   uint32  ownerIndex  = 2;
+   TrackId trackId     = 3;
+   uint32  targetIndex = 4;
+   string  sensorName  = 5;
+   // Followed by MsgTrackUpdate if track information is requested
+}
+// 传感器--航迹更新
+message MsgSensorTrackUpdate {
+   float  simTime    = 1;
+   uint32 ownerIndex = 2;
+   Track  track      = 3;
+}
+// 传感器--航迹丢弃/终止
+message MsgSensorTrackDrop {
+   float  simTime      = 1;
+   uint32  ownerIndex  = 2;
+   TrackId trackId     = 3;
+   uint32  targetIndex = 4;
+}
+// 传感器--模式定义
+message MsgSensorModeDefinition {
+   float                   simTime    = 1;
+   uint32                  ownerIndex = 2;
+   string                  sensorName = 3;
+   string                  modeName   = 4;
+   repeated BeamDefinition beamList   = 5;
+}
+// 部件--状态
+message MsgPartArticulationStatus {
+   float    simTime        = 1;
+   uint32   ownerIndex     = 2;
+   string   partName       = 3;
+   PartType partType       = 4;
+   Vec3f    locationECS    = 5;
+   Vec3f    orientationECS = 6;
+}
+// 本地航迹--关联
+message MsgLocalTrackCorrelation {
+   float   simTime    = 1;
+   uint32  ownerIndex = 2;
+   TrackId trackId    = 3;
+   TrackId addTrackId = 4;
+}
+// 本地航迹--去关联
+message MsgLocalTrackDecorrelation {
+   float   simTime    = 1;
+   uint32  ownerIndex = 2;
+   TrackId trackId    = 3;
+   TrackId remTrackId = 4;
+}
+// 日历/时间设置
+message MsgSetDate {
+   float simTime = 1;
+   int32 year    = 2;
+   int32 month   = 3;
+   int32 day     = 4;
+   float time    = 5;
+}
+// 平台外观改变
+message MsgPlatformAppearanceChanged {
+   float  simTime    = 1;
+   uint32 ownerIndex = 2;
+   uint32 appearance = 3;
+}
+// 可视部件定义
+message MsgVisualPartDefinition {
+   float    simTime    = 1;
+   uint32   ownerIndex = 2;
+   string   partName   = 3;
+   PartType partType   = 4;
+   string   partIcon   = 5;
+}
+// 执行应用数据
+message MsgExecData {
+   float  simTime    = 1;
+   string execPath   = 2;
+   string cmdLine    = 3;
+   string version    = 4;
+   string features   = 5;
+   string extensions = 6;
+   string timeStamp  = 7;
+}
+// 脚本数据
+message MsgScriptData {
+   float  simTime       = 1;
+   uint32 platformIndex = 2;
+   string key           = 3;
+   double value         = 4;
+}
+// 资源
+message MsgResource {
+   enum ResourceType {
+      other    = 0;
+      dted     = 1;
+      raw_dted = 2;
+   }
+   float           simTime         = 1;
+   ResourceType    resourceType    = 2;
+   string          resourceId      = 3;
+   repeated string resouceLocation = 4;
+}
+// 想定数据
+message MsgScenarioData {
+   float  simTime             = 1;
+   string classification      = 2;
+   Vec3f  classificationColor = 3;
+}
+// ---------------------------------------------
+// mil
+// ---------------------------------------------
+// 武器--终止/终结
+message MsgWeaponTerminated {
+   enum GeometryResult {
+      in_progress                    = 0; //!< Engagement not yet complete.
+      dud                            = 1; //!< No lethal effect due to no detonation (failed to Arm, etc.).
+      target_impact                  = 2; //!< Direct impact upon a target.
+      far_away_in_air                = 3; //!< Air burst detonated far from any target.
+      far_away_above_ground          = 4; //!< Above ground proximity burst not near any target.
+      far_away_ground_impact         = 5; //!< Ground impact not near any target.
+      target_proximity_air_burst     = 6; //!< Detonation was near a target, either in-air, or altitude unknown.
+      target_proximity_above_ground  = 7; //!< Above ground proximity burst near a target.
+      target_proximity_ground_impact = 8; //!< Impacted ground near a target.
+      part_disabled_or_destroyed     = 9; //!< Temporary Lethal Effect on an attached platform part.
+   }
+   float          simTime             = 1;
+   GeometryResult geometryResult      = 2;
+   uint32         firingPlatformIndex = 3;
+   uint32         targetPlatformIndex = 4;
+   string         intendedTargetName  = 5;
+   uint32         weaponPlatformIndex = 6;
+   string         extendedResult      = 7;
+   float          missDistance        = 8;
+}
+// 武器--开火
+message MsgWeaponFired {
+   float   simTime             = 1;
+   uint32  firingPlatformIndex = 2;
+   uint32  targetPlatformIndex = 3;
+   string  intendedTargetName  = 4;
+   uint32  weaponPlatformIndex = 5;
+   TrackId targetTrackId       = 6;
+}
+// 武器--模式改变
+message MsgWeaponModeChange {
+   float  simTime       = 1;
+   uint32 platformIndex = 2;
+   string weaponName    = 3;
+   string modeName      = 4;
+   bool   activate      = 5;
+}
+// 武器--数量改变
+message MsgWeaponQuantityChange {
+   float  simTime        = 1;
+   uint32 platformIndex  = 2;
+   string weaponName     = 3;
+   double weaponQuantity = 4;
+}
+// 任务--更新
+message MsgTaskUpdate {
+   enum State {
+      assigned  = 0;
+      completed = 1;
+      canceled  = 2;
+   }
+   float   simTime           = 1;
+   // state is an enumeration:
+   //    0 - assigned
+   //    1 - completed
+   //    2 - canceled
+   State   state             = 2;
+   int32   taskId            = 3;
+   TrackId trackId           = 4;
+   string  taskType          = 5;
+   uint32  assignerPlatform  = 6;
+   string  assignerProcessor = 7;
+   uint32  assigneePlatform  = 8;
+   string  assigneeProcessor = 9;
+   float   assignTime        = 10;
+   string  status            = 11;
+   string  subStatus         = 12;
+   uint32  targetIndex       = 13;
+}
+// 量子任务器更新
+message MsgQuantumTaskerUpdate {
+   float  simTime      = 1;
+   int32  column       = 2;
+   int32  row          = 3;
+   float  value        = 4;
+   string taskName     = 5;
+   string assetName    = 6;
+   string resourceName = 7;
+   bool   taskWinner   = 8;
+}
+// 武器--模式定义
+message MsgWeaponModeDefinition {
+   float                   simTime    = 1;
+   uint32                  ownerIndex = 2;
+   string                  weaponName = 3;
+   string                  modeName   = 4;
+   repeated BeamDefinition beamList   = 5;
+}
+/*
+// 电子战交互
+message EW_Interaction {
+   // 相对数据
+   message RelativeData {
+      float range             = 1;
+      float trueAzimuth       = 2;
+      float trueElevation     = 3;
+      float apparentAzimuth   = 4;
+      float apparentElevation = 5;
+   }
+   // 波束数据
+   message BeamData {
+      float azimuth   = 1;
+      float elevation = 2;
+      float gain      = 3;
+   }
+   // 状态
+   message Status {
+      bool rcvrRangeLimits    = 1;
+      bool rcvrAltitudeLimits = 2;
+      bool rcvrAngleLimits    = 3;
+      bool rcvrHorizonMasking = 4;
+      bool rcvrTerrainMasking = 5;
+      bool xmtrRangeLimits    = 6;
+      bool xmtrAltitudeLimits = 7;
+      bool xmtrAngleLimits    = 8;
+      bool xmtrHorizonMasking = 9;
+      bool xmtrTerrainMasking = 10;
+      bool signalLevel        = 11;
+   }
+   Status       status                     = 1;
+
+   Vec3d        xmtrWCS                    = 2;
+   Vec3d        rcvrWCS                    = 3;
+   Vec3d        targetWCS                  = 4;
+
+   // Valid on when interacting with a rcvr
+   RelativeData rcvrToTarget               = 5;
+   RelativeData targetToRcvr               = 6;
+
+   // Valid only when a interacting with a xmtr
+   RelativeData xmtrToTarget               = 7;
+   RelativeData targetToXmtr               = 8;
+
+   // for one-way transmitter-receiver interactions only:
+   RelativeData xmtrToRcvr                 = 9;
+   RelativeData rcvrToXmtr                 = 10;
+
+   BeamData     rcvrBeam                   = 11;
+   BeamData     xmtrBeam                   = 12;
+
+   // Masking factor: 1 if not set
+   float        maskingFactor              = 13;
+   // Signature: 0 if not used or computed
+   float        infraredSignature          = 14;
+   float        infraredSignatureAzimuth   = 15;
+   float        infraredSignatureElevation = 16;
+
+   float        radarSignature             = 17;
+   float        radarSignatureAzimuth      = 18;
+   float        radarSignatureElevation    = 19;
+
+   float        opticalSignature           = 20;
+   float        opticalSignatureAzimuth    = 21;
+   float        opticalSignatureElevation  = 22;
+
+   float        opticalReflectivity        = 23;
+   float        transmittedPower           = 24;
+   float        powerDensityAtTarget       = 25;
+   float        receivedPower              = 26;
+   float        rcvrNoisePower             = 27;
+   float        clutterPower               = 28;
+   float        interferencePower          = 29;
+   float        noiseJammerPower           = 30;
+   float        pulseJammerPower           = 31;
+   float        coherentJammerPower        = 32;
+   float        signalToNoise              = 33;
+   float        propagationFactor          = 34;
+   float        absorbtionFactor           = 35;
+   float        detectionThreshold         = 36;
+   float        pixelCount                 = 37;
+   float        zoneAttenuationFactor      = 38;
+}
+*/
+// 干扰请求--初始化
+message MsgJammingRequestInitiated {
+   float  simTime     = 1;
+   uint32 srcPlatform = 2;
+   string weaponName  = 3;
+   float  frequency   = 4;
+   float  bandwidth   = 5;
+   string technique   = 6;
+   uint32 target      = 7;
+}
+// 干扰请求--取消
+message MsgJammingRequestCanceled {
+   float  simTime     = 1;
+   uint32 srcPlatform = 2;
+   string weaponName  = 3;
+   float  frequency   = 4;
+   float  bandwidth   = 5;
+   string technique   = 6;
+   uint32 target      = 7;
+}
+// 干扰请求--更新
+message MsgJammingRequestUpdated {
+   float  simTime     = 1;
+   uint32 srcPlatform = 2;
+   string weaponName  = 3;
+   float  frequency   = 4;
+   float  bandwidth   = 5;
+   string technique   = 6;
+   uint32 target      = 7;
+}
+// ---------------------------------------------
+// cyber
+// ---------------------------------------------
+// 网络攻击--初始化
+message MsgCyberAttackInitiated {
+   float  simTime     = 1;
+   uint32 ownerIndex  = 2;
+   uint32 victimIndex = 3;
+   string attackType  = 4;
+}
+// 网络攻击--成功
+message MsgCyberAttackSucceeded {
+   float     simTime     = 1;
+   uint32    ownerIndex  = 2;
+   uint32    victimIndex = 3;
+   string    attackType  = 4;
+
+   DrawPair successOdds  = 5;
+   string   reportStatus = 6;
+   DrawPair reportOdds   = 7;
+
+   DrawPair detectOdds   = 8;
+}
+// 网络攻击--失败
+message MsgCyberAttackFailed {
+   // 攻击失败原因
+   enum AttackFailReason {
+      random_draw     = 0;
+      immunity        = 1;
+      blocked_by_scan = 2;
+      not_vulnerable  = 3;
+      none            = 4;
+   }
+   float       simTime     = 1;
+   uint32      ownerIndex  = 2;
+   uint32      victimIndex = 3;
+   string      attackType  = 4;
+
+   DrawPair   successOdds  = 5;
+   string     reportStatus = 6;
+   DrawPair   reportOdds   = 7;
+
+   AttackFailReason reason = 8;
+}
+// 网络攻击--侦查/发现
+message MsgCyberAttackDetected {
+   float  simTime     = 1;
+   uint32 ownerIndex  = 2;
+   uint32 victimIndex = 3;
+   string attackType  = 4;
+}
+// 网络攻击--恢复
+message MsgCyberAttackRecovery {
+   float    simTime     = 1;
+   uint32   ownerIndex  = 2;
+   uint32   victimIndex = 3;
+   string   attackType  = 4;
+
+   int32    immunityStatus = 5;
+   DrawPair immunityOdds   = 6;
+}
+// 网络扫描--初始化
+message MsgCyberScanInitiated {
+   float    simTime     = 1;
+   uint32   ownerIndex  = 2;
+   uint32   victimIndex = 3;
+   string   attackType  = 4;
+}
+// 网络扫描--成功
+message MsgCyberScanSucceeded {
+   float    simTime     = 1;
+   uint32   ownerIndex  = 2;
+   uint32   victimIndex = 3;
+   string   attackType  = 4;
+
+   DrawPair detectOdds  = 5;
+}
+// 网络扫描--失败
+message MsgCyberScanFailed {
+   // 扫描失败原因
+   enum ScanFailReason {
+      immunity       = 0;
+      detected       = 1;
+      not_vulnerable = 2;
+      none           = 3;
+   }
+   float     simTime     = 1;
+   uint32    ownerIndex  = 2;
+   uint32    victimIndex = 3;
+   string    attackType  = 4;
+
+   DrawPair  detectOdds  = 5;
+
+   ScanFailReason reason = 6;
+}
+// 网络扫描--侦查/发现
+message MsgCyberScanDetected {
+   float    simTime     = 1;
+   uint32   ownerIndex  = 2;
+   uint32   victimIndex = 3;
+   string   attackType  = 4;
+}
+// ---------------------------------------------
+// space
+// ---------------------------------------------
+// 轨道元素
+message MsgOrbitalElements {
+   float  simTime             = 1;
+   uint32 platformIndex       = 2;
+   double semiMajorAxis       = 3;
+   double eccentricity        = 4;
+   double meanAnomaly         = 5;
+   double raan                = 6;
+   double inclination         = 7;
+   double argumentOfPeriapsis = 8;
+   bool   resultOfManeuver    = 9;
+}
+// ---------------------------------------------
+// 消息主体
+// ---------------------------------------------
+message ArkSimMessage {
+   oneof payload {
+      // ---------------------------------------------
+      // 仿真相关
+      // ---------------------------------------------
+      // 仿真--状态改变
+      MsgSimStateChanged               msg_sim_state_changed              = 9999;
+
+      // ---------------------------------------------
+      // wsf
+      // ---------------------------------------------
+      // 实体状态
+      MsgEntityState                   msg_entity_state                   = 1100;
+      // 平台信息
+      MsgPlatformInfo                  msg_platform_info                  = 1101;
+      // 平台状态
+      MsgPlatformStatus                msg_platform_status                = 1102;
+      // 部件状态
+      MsgPartStatus                    msg_part_status                    = 1103;
+      // 评论
+      MsgComment                       msg_comment                        = 1104;
+      // 本地航迹--创建
+      MsgLocalTrackCreated             msg_local_track_created            = 1105;
+      // 本地航迹--更新
+      MsgLocalTrackUpdate              msg_local_track_update             = 1106;
+      // 本地航迹--丢弃/终止
+      MsgLocalTrackDrop                msg_local_track_drop               = 1107;
+      // 传感器--模式改变
+      MsgSensorModeChange              msg_sensor_mode_change             = 1108;
+      // 传感器--侦察/发现试图
+      MsgDetectAttempt                 msg_detect_attempt                 = 1109;
+      // 绘制指令
+      MsgDrawCommand                   msg_draw_command                   = 1110;
+      // 通讯--消息接收
+      MsgMessageReceived               msg_message_received               = 1111;
+      // 通讯--消息传输
+      MsgMessageTransmitted            msg_message_transmitted            = 1112;
+      // 传感器--侦查/发现改变
+      MsgSensorDetectionChange         msg_sensor_detection_change        = 1113;
+      // 传感器--航迹创建
+      MsgSensorTrackCreated            msg_sensor_track_created           = 1114;
+      // 传感器--航迹更新
+      MsgSensorTrackUpdate             msg_sensor_track_update            = 1115;
+      // 传感器--航迹丢弃/终止
+      MsgSensorTrackDrop               msg_sensor_track_drop              = 1116;
+      // 传感器--模式定义
+      MsgSensorModeDefinition          msg_sensor_mode_definition         = 1117;
+      // 部件--状态
+      MsgPartArticulationStatus        msg_part_articulation_status       = 1118;
+      // 本地航迹--关联
+      MsgLocalTrackCorrelation         msg_local_track_correlation        = 1119;
+      // 本地航迹--去关联
+      MsgLocalTrackDecorrelation       msg_local_track_decorrelation      = 1120;
+      // 日历/时间设置
+      MsgSetDate                       msg_set_date                       = 1121;
+      // 平台外观改变
+      MsgPlatformAppearanceChanged     msg_platform_appearance_changed    = 1122;
+      // 可视部件定义
+      MsgVisualPartDefinition          msg_visual_part_definition         = 1123;
+      // 执行应用数据
+      MsgExecData                      msg_exec_data                      = 1124;
+      // 脚本数据
+      MsgScriptData                    msg_script_data                    = 1125;
+      // 资源
+      MsgResource                      msg_resource                       = 1126;
+      // 想定数据
+      MsgScenarioData                  msg_scenario_data                  = 1127;
+      // ---------------------------------------------
+      // mil
+      // ---------------------------------------------
+      // 武器--终止/终结
+      MsgWeaponTerminated             msg_weapon_terminated               = 1200;
+      // 武器--开火
+      MsgWeaponFired                  msg_weapon_fired                    = 1201;
+      // 武器--模式改变
+      MsgWeaponModeChange             msg_weapon_mode_change              = 1202;
+      // 武器--数量改变
+      MsgWeaponQuantityChange         msg_weapon_quantity_change          = 1203;
+      // 任务--更新
+      MsgTaskUpdate                   msg_task_update                     = 1204;
+      // 量子任务器更新
+      MsgQuantumTaskerUpdate          msg_quantum_tasker_update           = 1205;
+      // 武器--模式定义
+      MsgWeaponModeDefinition         msg_weapon_mode_definition          = 1206;
+      // 干扰请求--初始化
+      MsgJammingRequestInitiated      msg_jamming_request_initiated       = 1207;
+      // 干扰请求--取消
+      MsgJammingRequestCanceled       msg_jamming_request_canceled        = 1208;
+      // 干扰请求--更新
+      MsgJammingRequestUpdated        msg_jamming_request_updated         = 1209;
+      // ---------------------------------------------
+      // cyber
+      // ---------------------------------------------
+      // 网络攻击--初始化
+      MsgCyberAttackInitiated         msg_cyber_attack_initiated          = 1300;
+      // 网络攻击--成功
+      MsgCyberAttackSucceeded         msg_cyber_attack_succeeded          = 1301;
+      // 网络攻击--失败
+      MsgCyberAttackFailed            msg_cyber_attack_failed             = 1302;
+      // 网络攻击--侦查/发现
+      MsgCyberAttackDetected          msg_cyber_attack_detected           = 1303;
+      // 网络攻击--恢复
+      MsgCyberAttackRecovery          msg_cyber_attack_recovery           = 1304;
+      // 网络扫描--初始化
+      MsgCyberScanInitiated           msg_cyber_scan_initiated            = 1305;
+      // 网络扫描--成功
+      MsgCyberScanSucceeded           msg_cyber_scan_succeeded            = 1306;
+      // 网络扫描--失败
+      MsgCyberScanFailed              msg_cyber_scan_failed               = 1307;
+      // 网络扫描--侦查/发现
+      MsgCyberScanDetected            msg_cyber_scan_detected             = 1308;
+      // ---------------------------------------------
+      // space
+      // ---------------------------------------------
+      // 轨道元素
+      MsgOrbitalElements              msg_orbital_elements                = 1400;
+   }
+}

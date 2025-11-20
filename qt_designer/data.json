@@ -1,0 +1,73 @@
+{
+  "enemy_info": [
+    {
+      "name": "Panther0",
+      "longitude": 118.027444,
+      "latitude": 35.030277,
+      "altitude": 190.22,
+      "speed": 87.6,
+      "direction": 153
+    },
+    {
+      "name": "Fox1",
+      "longitude": 108.250825,
+      "latitude": 36.36647,
+      "altitude": 136.11,
+      "speed": 45.53,
+      "direction": 346
+    },
+    {
+      "name": "Fox2",
+      "longitude": 109.386838,
+      "latitude": 42.480683,
+      "altitude": 237.49,
+      "speed": 63.42,
+      "direction": 174
+    },
+    {
+      "name": "Eagle3",
+      "longitude": 117.925501,
+      "latitude": 35.226792,
+      "altitude": 175.69,
+      "speed": 87.88,
+      "direction": 357
+    },
+    {
+      "name": "Falcon4",
+      "longitude": 108.72617,
+      "latitude": 49.56982,
+      "altitude": 101.28,
+      "speed": 32.11,
+      "direction": 286
+    }
+  ],
+  "ally_info": [
+    {
+      "name": "Tiger0",
+      "longitude": 111.163715,
+      "latitude": 36.564996,
+      "altitude": 158.75,
+      "speed": 18.3,
+      "direction": 171
+    },
+    {
+      "name": "Wolf1",
+      "longitude": 103.097596,
+      "latitude": 35.003129,
+      "altitude": 254.71,
+      "speed": 51.09,
+      "direction": 21
+    }
+  ],
+  "self_info": {
+    "longitude": 115.966029,
+    "latitude": 42.878096,
+    "altitude": 77.37,
+    "speed": 64.36,
+    "direction": 106
+  },
+  "string_1": "正在侦查周围区域",
+  "string_2": "路径规划完成",
+  "memory_usage": 47,
+  "cpu_usage": 7
+}

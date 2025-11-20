@@ -1,0 +1,39 @@
+# =================================
+# 中央服务器配置文件
+# =================================
+
+# 网络通信配置
+network:
+  host: '127.0.0.1'
+  port: 65432
+
+# ArkSim仿真环境配置
+arksim_env:
+  service_address: "tcp://127.0.0.1:60004"
+  scenario_paths:
+    - "D:/Code/luoyang2025/projectframework/smart_air_arksim/2v2_six_dof.txt"
+  blue_agents_count: 3  # 友方飞机数量
+  
+# 运行模式配置
+run_mode:
+  # 模式选择: 
+  # "distributed" - 分布式模式，等待所有客户端连接
+  # "demo" - 演示模式，仅启动服务器进行展示
+  mode: "distributed"
+  
+  # 仿真控制参数
+  simulation:
+    max_steps: 100      # 最大仿真步数
+    step_interval: 1    # 步间隔时间（秒）
+    auto_speed: 10.0      # 自动设置仿真倍速
+
+# 日志配置
+logging:
+  level: "INFO"
+  save_path: "logs/server.log"
+  
+# 容错配置
+fault_tolerance:
+  client_timeout: 30.0      # 客户端响应超时（秒）
+  reconnection_attempts: 3   # 重连尝试次数
+  dead_client_cleanup: true  # 自动清理死亡客户端

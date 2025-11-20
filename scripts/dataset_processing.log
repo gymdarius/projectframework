@@ -1,0 +1,464 @@
+2025-09-12 11:03:34,410 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 11:03:34,411 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 11:03:34,411 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:03:34,412 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:03:34,887 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 11:03:34,887 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:03:34,887 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:03:34,888 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000018DCD7DC320>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:03:34,888 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:03:34,888 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000018DC5A7E570>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000018DC782E870>, 'mode': 'behavior_tree'}
+2025-09-12 11:03:34,889 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:03:34,889 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 11:03:34,889 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 11:03:34,889 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:03:34,889 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:03:34,890 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 11:03:34,890 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:03:34,890 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:03:34,891 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x0000018DCD7C7110>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x0000018DE7915010>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:03:34,891 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:03:34,892 - INFO - 专家系统初始化成功
+2025-09-12 11:03:34,907 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:03:34,907 - INFO - 数据处理器初始化成功
+2025-09-12 11:03:34,908 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:03:34,910 - ERROR - obs转换失败: 'actions'
+2025-09-12 11:05:01,645 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 11:05:01,645 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 11:05:01,646 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:05:01,646 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:05:02,118 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 11:05:02,119 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:05:02,120 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:05:02,120 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001A8CB63BE60>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:05:02,120 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:05:02,120 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001A8CB9B01A0>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001A8EB8E1CA0>, 'mode': 'behavior_tree'}
+2025-09-12 11:05:02,121 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:05:02,121 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 11:05:02,122 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 11:05:02,122 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:05:02,122 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:05:02,122 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 11:05:02,122 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:05:02,123 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:05:02,123 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001A8CB9FE1E0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000001A8EB9B9670>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:05:02,124 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:05:02,124 - INFO - 专家系统初始化成功
+2025-09-12 11:05:02,140 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:05:02,141 - INFO - 数据处理器初始化成功
+2025-09-12 11:05:02,141 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:04,517 - ERROR - 专家系统初始化失败: [Errno 2] No such file or directory: 'configs/generators.yaml'
+2025-09-12 11:26:04,533 - ERROR - 专家系统初始化失败: [Errno 2] No such file or directory: 'configs/generators.yaml'
+2025-09-12 11:26:24,255 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 11:26:24,256 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 11:26:24,256 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,257 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,708 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 11:26:24,708 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,709 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,709 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000028591B19370>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:26:24,710 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:26:24,710 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000028591BD51F0>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000028592AA3E30>, 'mode': 'behavior_tree'}
+2025-09-12 11:26:24,711 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:26:24,711 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 11:26:24,711 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 11:26:24,712 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:26:24,712 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:26:24,712 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 11:26:24,712 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:26:24,712 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:26:24,713 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x0000028592AFB5F0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000285925403E0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:26:24,713 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:26:24,714 - INFO - 专家系统初始化成功
+2025-09-12 11:26:24,729 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,729 - INFO - 数据处理器初始化成功
+2025-09-12 11:26:24,729 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,747 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,748 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,748 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,749 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,749 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000002859255C080>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:26:24,749 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:26:24,750 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000028591B1AFF0>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000028592AFB500>, 'mode': 'behavior_tree'}
+2025-09-12 11:26:24,750 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:26:24,751 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:26:24,751 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:26:24,751 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:26:24,752 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:26:24,752 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x00000285B1C81310>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000285B1C81280>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:26:24,753 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:26:24,769 - INFO - 使用外置专家系统实例
+2025-09-12 11:26:24,784 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,785 - INFO - 数据处理器初始化成功
+2025-09-12 11:26:24,785 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,816 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,816 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,817 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,817 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,817 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x00000285B1C80230>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:26:24,818 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:26:24,818 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000028592542E70>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x00000285B1C810D0>, 'mode': 'behavior_tree'}
+2025-09-12 11:26:24,818 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:26:24,819 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:26:24,819 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:26:24,819 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:26:24,819 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:26:24,820 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x00000285B1C80FE0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000285B1C815E0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:26:24,820 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:26:24,821 - INFO - 专家系统初始化成功
+2025-09-12 11:26:24,836 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,836 - INFO - 数据处理器初始化成功
+2025-09-12 11:26:24,837 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,855 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,855 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,855 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:26:24,856 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:26:24,857 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000028592A86480>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:26:24,857 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:26:24,858 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x00000285B1B72F90>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x00000285B1C9EFC0>, 'mode': 'behavior_tree'}
+2025-09-12 11:26:24,858 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:26:24,859 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:26:24,859 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:26:24,859 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:26:24,859 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:26:24,860 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x00000285B1C9C920>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000285B1C9C680>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:26:24,861 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:26:24,877 - INFO - 使用外置专家系统实例
+2025-09-12 11:26:24,892 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:26:24,892 - INFO - 数据处理器初始化成功
+2025-09-12 11:26:24,893 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:46,673 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 11:27:46,674 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 11:27:46,674 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:46,675 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,129 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 11:27:47,129 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:47,130 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,130 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000017653EEC530>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:27:47,130 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:27:47,130 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001765405FE00>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000017656E79850>, 'mode': 'behavior_tree'}
+2025-09-12 11:27:47,131 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:27:47,131 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 11:27:47,131 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 11:27:47,132 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:27:47,132 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:27:47,132 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 11:27:47,132 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:27:47,133 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:27:47,133 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x0000017673FE5730>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x0000017654D93BF0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:27:47,134 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:27:47,135 - INFO - 专家系统初始化成功
+2025-09-12 11:27:47,149 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:47,150 - INFO - 数据处理器初始化成功
+2025-09-12 11:27:47,150 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:47,181 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:47,182 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,182 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:47,183 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,183 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000017653F81160>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:27:47,183 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:27:47,183 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000017656E79850>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000017654D93BF0>, 'mode': 'behavior_tree'}
+2025-09-12 11:27:47,184 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:27:47,184 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:27:47,184 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:27:47,184 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:27:47,185 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:27:47,185 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x0000017673FE69F0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x0000017673FE5730>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:27:47,186 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:27:47,186 - INFO - 专家系统初始化成功
+2025-09-12 11:27:47,201 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:47,201 - INFO - 数据处理器初始化成功
+2025-09-12 11:27:47,202 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:47,233 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:47,234 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,234 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 11:27:47,235 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 11:27:47,235 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001765405FE00>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 11:27:47,236 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 11:27:47,236 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001765261AE70>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001765492F620>, 'mode': 'behavior_tree'}
+2025-09-12 11:27:47,237 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 11:27:47,237 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 11:27:47,237 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 11:27:47,237 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 11:27:47,238 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 11:27:47,238 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001765492F950>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x0000017656EFBDA0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 11:27:47,239 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 11:27:47,240 - INFO - 专家系统初始化成功
+2025-09-12 11:27:47,254 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 11:27:47,254 - INFO - 数据处理器初始化成功
+2025-09-12 11:27:47,254 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:04:46,804 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:04:46,805 - INFO - 开始处理数据集...
+2025-09-12 16:04:46,811 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:04:46,811 - INFO - 数据包含 2 场对局
+2025-09-12 16:04:46,812 - INFO - 总步数: 140
+2025-09-12 16:04:46,812 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:04:46,816 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:04:46,822 - INFO - 数据集处理完成！
+2025-09-12 16:04:46,822 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 58, 'min_input_obs_dim': 43, 'output_actions_dim': 8}
+2025-09-12 16:07:55,337 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:07:55,338 - INFO - 开始处理数据集...
+2025-09-12 16:07:55,344 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:07:55,344 - INFO - 数据包含 2 场对局
+2025-09-12 16:07:55,344 - INFO - 总步数: 140
+2025-09-12 16:07:55,345 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:07:55,348 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:07:55,354 - INFO - 数据集处理完成！
+2025-09-12 16:07:55,354 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 58, 'min_input_obs_dim': 43, 'output_actions_dim': 8}
+2025-09-12 16:10:15,802 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:10:15,803 - INFO - 开始处理数据集...
+2025-09-12 16:10:15,808 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:10:15,809 - INFO - 数据包含 2 场对局
+2025-09-12 16:10:15,809 - INFO - 总步数: 140
+2025-09-12 16:10:15,809 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:10:15,812 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:10:15,818 - INFO - 数据集处理完成！
+2025-09-12 16:10:15,819 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 58, 'min_input_obs_dim': 43, 'output_actions_dim': 8}
+2025-09-12 16:21:47,053 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:21:47,053 - INFO - 开始处理数据集...
+2025-09-12 16:21:47,060 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:21:47,060 - INFO - 数据包含 2 场对局
+2025-09-12 16:21:47,060 - INFO - 总步数: 140
+2025-09-12 16:21:47,061 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:21:47,064 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:21:47,071 - INFO - 数据集处理完成！
+2025-09-12 16:21:47,071 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 58, 'min_input_obs_dim': 43, 'output_actions_dim': 8}
+2025-09-12 16:22:40,457 - INFO - 初始化数据处理器 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 16:22:40,457 - INFO - 开始处理数据集...
+2025-09-12 16:22:40,463 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:22:40,463 - INFO - 数据包含 2 场对局
+2025-09-12 16:22:40,463 - INFO - 总步数: 140
+2025-09-12 16:22:40,463 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:22:40,467 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:22:40,473 - INFO - 数据集处理完成！
+2025-09-12 16:22:40,473 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 58, 'min_input_obs_dim': 43, 'output_actions_dim': 8}
+2025-09-12 16:25:08,958 - WARNING - 无法加载配置文件 configs/generators.yaml: [Errno 2] No such file or directory: 'configs/generators.yaml'
+2025-09-12 16:25:55,273 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 16:25:55,274 - INFO - 开始处理数据集...
+2025-09-12 16:25:55,280 - INFO - 成功加载数据文件: ../data/global_state_dataset.pkl
+2025-09-12 16:25:55,280 - INFO - 数据包含 2 场对局
+2025-09-12 16:25:55,280 - INFO - 总步数: 140
+2025-09-12 16:25:55,280 - INFO - 处理第 1/2 个对局/步骤...
+2025-09-12 16:25:55,284 - INFO - 处理第 2/2 个对局/步骤...
+2025-09-12 16:25:55,290 - INFO - 数据集处理完成！
+2025-09-12 16:25:55,291 - INFO - 处理统计: {'total_episodes': 2, 'total_steps': 140, 'completed_steps': 140, 'training_samples': 140, 'max_input_obs_dim': 79, 'min_input_obs_dim': 64, 'output_actions_dim': 12}
+2025-09-12 17:01:13,855 - INFO - 尝试加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:01:13,872 - INFO - 成功加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:03:35,887 - INFO - 尝试加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:03:35,903 - INFO - 成功加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:06:03,860 - INFO - 尝试加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:06:03,880 - INFO - 成功加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:06:54,518 - INFO - 尝试加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:06:54,537 - INFO - 成功加载配置文件: E:\612\projectframework\configs\generators.yaml
+2025-09-12 17:06:54,537 - WARNING - 配置中缺少 scenario_modifier 部分，使用默认值
+2025-09-12 17:06:54,537 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 17:06:54,538 - INFO - 尝试加载配置文件: E:\612\projectframework\non_existent_config.yaml
+2025-09-12 17:06:54,538 - WARNING - 无法加载配置文件 non_existent_config.yaml: [Errno 2] No such file or directory: 'E:\\612\\projectframework\\non_existent_config.yaml'
+2025-09-12 17:06:54,538 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:06:25,443 - INFO - 开始初始化环境...
+2025-09-12 18:06:25,460 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:06:25,460 - INFO - 环境初始化完成
+2025-09-12 18:06:25,620 - INFO - 仿真实例UUID: bc922cddf3a442b8b40d757b0546ec77
+2025-09-12 18:12:10,005 - INFO - 开始初始化环境...
+2025-09-12 18:12:10,023 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:12:10,023 - INFO - 环境初始化完成
+2025-09-12 18:17:14,571 - INFO - 开始初始化环境...
+2025-09-12 18:17:14,587 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:17:14,588 - INFO - 环境初始化完成
+2025-09-12 18:20:36,591 - INFO - 开始初始化环境...
+2025-09-12 18:20:36,608 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:20:36,609 - INFO - 环境初始化完成
+2025-09-12 18:20:36,981 - INFO - 仿真实例UUID: 4a2c7bda9d9546dcaac10d876d12e1cf
+2025-09-12 18:20:39,259 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:20:39,259 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:20:39,260 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:20:39,260 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:20:39,736 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:20:39,736 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:20:39,737 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:20:39,737 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001C6515FE360>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:20:39,738 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:20:39,738 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001C6515FF260>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001C658FDBF80>, 'mode': 'behavior_tree'}
+2025-09-12 18:20:39,739 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:20:39,739 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:20:39,739 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:20:39,739 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:20:39,740 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:20:39,740 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:20:39,740 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:20:39,741 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:20:39,741 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001C6516407A0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000001C658FD92B0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:20:39,741 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:20:39,757 - INFO - 使用外置专家系统实例
+2025-09-12 18:20:39,757 - WARNING - 无法加载配置文件 configs/generators.yaml: [Errno 2] No such file or directory: 'configs/generators.yaml'
+2025-09-12 18:20:39,757 - ERROR - 数据处理器初始化失败: 'generator'
+2025-09-12 18:27:35,478 - INFO - 开始初始化环境...
+2025-09-12 18:27:35,500 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:27:35,501 - INFO - 环境初始化完成
+2025-09-12 18:27:35,676 - INFO - 仿真实例UUID: 47d3c48401904382a9222fb4296f7d9d
+2025-09-12 18:27:38,097 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:27:38,098 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:27:38,098 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:27:38,098 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:27:38,599 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:27:38,600 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:27:38,601 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:27:38,601 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001CDAEF16510>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:27:38,602 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:27:38,602 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001CDB374F260>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001CDD925BF80>, 'mode': 'behavior_tree'}
+2025-09-12 18:27:38,603 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:27:38,603 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:27:38,603 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:27:38,603 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:27:38,604 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:27:38,604 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:27:38,604 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:27:38,604 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:27:38,605 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001CDB3BF86B0>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000001CDBB1166F0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:27:38,606 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:27:38,625 - INFO - 使用外置专家系统实例
+2025-09-12 18:27:38,641 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:27:38,641 - INFO - 数据处理器初始化成功
+2025-09-12 18:27:38,642 - INFO - 转换器初始化完成 - 蓝方飞机: 2, 红方飞机: 2
+2025-09-12 18:31:20,682 - INFO - 开始初始化环境...
+2025-09-12 18:31:20,704 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:31:20,705 - INFO - 环境初始化完成
+2025-09-12 18:31:20,759 - INFO - 仿真实例UUID: 0a18f35ad1ea473a9473bd69eb5c487d
+2025-09-12 18:31:22,958 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:31:22,958 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:31:22,959 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:31:22,959 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:31:23,451 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:31:23,451 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:31:23,451 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:31:23,452 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x00000154879BD3D0>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:31:23,452 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:31:23,452 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001548772CC50>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001548744EAE0>, 'mode': 'behavior_tree'}
+2025-09-12 18:31:23,453 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:31:23,453 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:31:23,453 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:31:23,454 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:31:23,454 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:31:23,454 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:31:23,454 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:31:23,455 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:31:23,455 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x0000015487ABBF80>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000154AD05AB70>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:31:23,456 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:31:23,475 - INFO - 使用外置专家系统实例
+2025-09-12 18:31:23,493 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:31:23,493 - INFO - 数据处理器初始化成功
+2025-09-12 18:32:02,518 - INFO - 开始初始化环境...
+2025-09-12 18:32:02,534 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:32:02,535 - INFO - 环境初始化完成
+2025-09-12 18:32:40,160 - INFO - 开始初始化环境...
+2025-09-12 18:32:40,195 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:32:40,195 - INFO - 环境初始化完成
+2025-09-12 18:32:40,919 - INFO - 仿真实例UUID: 804795fa24e449c4bffb639644294e65
+2025-09-12 18:32:43,088 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:32:43,088 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:32:43,089 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:32:43,089 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:32:43,536 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:32:43,536 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:32:43,536 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:32:43,537 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001AFC5793200>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:32:43,537 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:32:43,537 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001AFC5617260>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001AFC56E2F60>, 'mode': 'behavior_tree'}
+2025-09-12 18:32:43,538 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:32:43,538 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:32:43,538 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:32:43,539 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:32:43,539 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:32:43,539 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:32:43,539 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:32:43,540 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:32:43,540 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001AFC2DFAD50>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000001AFC51356A0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:32:43,541 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:32:43,557 - INFO - 使用外置专家系统实例
+2025-09-12 18:32:43,572 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:32:43,573 - INFO - 数据处理器初始化成功
+2025-09-12 18:32:43,573 - INFO - 转换器初始化完成 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:48:07,175 - INFO - 开始初始化环境...
+2025-09-12 18:48:07,207 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:48:07,208 - INFO - 环境初始化完成
+2025-09-12 18:48:09,245 - INFO - 仿真实例UUID: 649f83b2df1e4928bc1fc003a3346458
+2025-09-12 18:48:11,411 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:48:11,412 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:48:11,412 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:48:11,413 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:48:11,853 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:48:11,853 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:48:11,854 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:48:11,854 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001B6E6AB2660>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:48:11,855 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:48:11,855 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000001B6E66BF260>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x000001B6E64138C0>, 'mode': 'behavior_tree'}
+2025-09-12 18:48:11,855 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:48:11,855 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:48:11,856 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:48:11,856 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:48:11,856 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:48:11,856 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:48:11,856 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:48:11,857 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:48:11,857 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000001B6FE344680>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000001B6E6C54620>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:48:11,858 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:48:11,876 - INFO - 使用外置专家系统实例
+2025-09-12 18:48:11,891 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:48:11,891 - INFO - 数据处理器初始化成功
+2025-09-12 18:48:11,892 - INFO - 转换器初始化完成 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:51:01,112 - INFO - 开始初始化环境...
+2025-09-12 18:51:01,135 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:51:01,136 - INFO - 环境初始化完成
+2025-09-12 18:51:01,795 - INFO - 仿真实例UUID: d96930a01b2b49e19505880149ce8ef6
+2025-09-12 18:51:03,974 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:51:03,974 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:51:03,974 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:51:03,975 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:51:04,432 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:51:04,432 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:51:04,433 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:51:04,434 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x000002349233A630>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:51:04,434 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:51:04,435 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x0000023492CA2DE0>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x0000023492B75880>, 'mode': 'behavior_tree'}
+2025-09-12 18:51:04,435 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:51:04,435 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:51:04,435 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:51:04,435 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:51:04,435 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:51:04,436 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:51:04,436 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:51:04,436 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:51:04,436 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x000002348E191E20>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x000002349A2466F0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:51:04,437 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:51:04,453 - INFO - 使用外置专家系统实例
+2025-09-12 18:51:04,467 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:51:04,468 - INFO - 数据处理器初始化成功
+2025-09-12 18:51:04,468 - INFO - 转换器初始化完成 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:53:59,910 - INFO - 开始初始化环境...
+2025-09-12 18:53:59,928 - INFO - 成功连接到服务: tcp://127.0.0.1:60004
+2025-09-12 18:53:59,929 - INFO - 环境初始化完成
+2025-09-12 18:54:02,383 - INFO - 仿真实例UUID: 28b7dcd5e25c41a2b9652a9bfc8ce513
+2025-09-12 18:54:04,559 - INFO - Loaded 'ExpertSystem' from module 'expert.attack_expertsystem'.
+2025-09-12 18:54:04,560 - INFO - Loaded 'ThreatModel' from module 'expert.evalthreat.Mutilair_to_Mutilair'.
+2025-09-12 18:54:04,560 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:54:04,560 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:54:05,030 - INFO - Loaded 'NSGAOptimization' from module 'expert.optimize.NSGA'.
+2025-09-12 18:54:05,031 - INFO - Instantiating '<class 'expert.evalthreat.Mutilair_to_Mutilair.ThreatModel'>' with params: {'our_params': {'angle_params': {'theta_Rmax': 80, 'theta_Max': 50, 'theta_Maxmin': 30}, 'distance_params': {'D_Rmax': 120, 'D_Mmax': 60, 'D_Mmin': 5, 'D_NZmax': 30, 'D_NZmin': 5}}, 'enemy_params': {'angle_params': {'phi_Rmax': 70, 'phi_Max': 40, 'phi_Maxmin': 20}, 'distance_params': {'D_Rmax': 100, 'D_Mmax': 40, 'D_Mmin': 5, 'D_NZmax': 20, 'D_NZmin': 2}}, 'speed_params': {'D_high': 80, 'V_high': 350, 'D_low': 30, 'V_low': 250, 'V_base': 300}}
+2025-09-12 18:54:05,031 - INFO - Successfully instantiated 'ThreatModel'.
+2025-09-12 18:54:05,032 - INFO - Instantiating '<class 'expert.optimize.NSGA.NSGAOptimization'>' with params: {'situation_module': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x00000231A4C93E90>, 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 10, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}, 'optimization_params': {'pop_size': 50, 'n_gen': 100}}
+2025-09-12 18:54:05,032 - INFO - Successfully instantiated 'NSGAOptimization'.
+2025-09-12 18:54:05,032 - INFO - Instantiating '<class 'expert.attack_expertsystem.ExpertSystem'>' with params: {'threat_model': <expert.evalthreat.Mutilair_to_Mutilair.ThreatModel object at 0x00000231A6D5A240>, 'optimization_module': <expert.optimize.NSGA.NSGAOptimization object at 0x00000231A52D8DA0>, 'mode': 'behavior_tree'}
+2025-09-12 18:54:05,033 - INFO - Successfully instantiated 'ExpertSystem'.
+2025-09-12 18:54:05,033 - INFO - Loaded 'DefendExpertSystem' from module 'expert.defend_expertsystem'.
+2025-09-12 18:54:05,033 - INFO - Loaded 'SingleAirToMultiMissile' from module 'expert.evalthreat.SingleAir_to_MulitMissile'.
+2025-09-12 18:54:05,034 - INFO - Instantiating '<class 'expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile'>' with params: {}
+2025-09-12 18:54:05,034 - INFO - Successfully instantiated 'SingleAirToMultiMissile'.
+2025-09-12 18:54:05,034 - INFO - Loaded 'DEOptimization' from module 'expert.optimize.DE'.
+2025-09-12 18:54:05,034 - INFO - Instantiating '<class 'expert.optimize.DE.DEOptimization'>' with params: {'bounds': {'delta_pos': 10.0, 'delta_height': 500.0, 'delta_speed': 20.0, 'delta_heading': 30.0, 'abs_pos_x': [-100, 100], 'abs_pos_z': [-100, 100], 'abs_height': [1000, 15000], 'abs_speed': [150, 400], 'abs_heading': [0, 360]}, 'optimization_params': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 500, 'strategy': 'rand/1/bin', 'tolerance': '1e-6'}}
+2025-09-12 18:54:05,035 - INFO - Successfully instantiated 'DEOptimization'.
+2025-09-12 18:54:05,035 - INFO - Instantiating '<class 'expert.defend_expertsystem.DefendExpertSystem'>' with params: {'threat_model': <expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile object at 0x00000231A2744860>, 'optimization_module': <expert.optimize.DE.DEOptimization object at 0x00000231CC46F2C0>, 'mode': 'bt', 'system_config': {'mode': 'bt', 'verbose': True, 'de_config': {'pop_size': 50, 'F': 0.8, 'CR': 0.7, 'max_iter': 300, 'strategy': 'rand/1/bin', 'tolerance': '1e-6', 'bounds': {'delta_speed': 40, 'delta_height': 1000, 'delta_heading': 30, 'delta_pos': 50, 'abs_speed': [100, 400], 'abs_height': [3000, 15000], 'abs_heading': [0, 360], 'abs_pos_x': [0, 600], 'abs_pos_y': [0, 600]}}, 'bt_config': {'evasion_distance': 15.0, 'height_gain': 800.0, 'speed_boost': 1.3, 'max_height': 15000.0, 'max_speed': 400.0}}}
+2025-09-12 18:54:05,036 - INFO - Successfully instantiated 'DefendExpertSystem'.
+2025-09-12 18:54:05,052 - INFO - 使用外置专家系统实例
+2025-09-12 18:54:05,067 - INFO - 初始化数据处理器 - 蓝方飞机: 3, 红方飞机: 3
+2025-09-12 18:54:05,067 - INFO - 数据处理器初始化成功
+2025-09-12 18:54:05,067 - INFO - 转换器初始化完成 - 蓝方飞机: 3, 红方飞机: 3

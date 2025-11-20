@@ -1,0 +1,38 @@
+# =================================
+# 演示配置文件
+# 用于快速测试和展示
+# =================================
+
+# 网络通信配置
+network:
+  host: '127.0.0.1'
+  port: 65432
+
+# ArkSim仿真环境配置
+arksim_env:
+  service_address: "tcp://127.0.0.1:60004"
+  scenario_paths:
+    - "scenarios/2v2_six_dof.txt"
+  blue_agents_count: 2  # 友方飞机数量
+  
+# 运行模式配置
+run_mode:
+  # 演示模式：仅启动服务器进行展示
+  mode: "demo"
+  
+  # 仿真控制参数
+  simulation:
+    max_steps: 100        # 演示模式步数较少
+    step_interval: 0.5    # 较慢的步间隔便于观察
+    auto_speed: 5.0       # 较慢的仿真倍速
+
+# 日志配置
+logging:
+  level: "INFO"
+  save_path: "logs/demo_server.log"
+  
+# 容错配置
+fault_tolerance:
+  client_timeout: 10.0      # 较短的超时时间
+  reconnection_attempts: 2   # 较少的重连尝试
+  dead_client_cleanup: true

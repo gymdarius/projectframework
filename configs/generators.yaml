@@ -1,0 +1,165 @@
+# -----------------------------
+# 监督学习数据生成器配置文件
+# 整合攻击和防御专家系统
+# -----------------------------
+
+# 攻击系统配置（来自 attack_expert.yaml）
+attack_system:
+  target: expert.attack_expertsystem.ExpertSystem
+  threat_model: &attack_threat_model
+    target: expert.evalthreat.Mutilair_to_Mutilair.ThreatModel
+    our_params:
+      angle_params:
+        theta_Rmax: 80
+        theta_Max: 50
+        theta_Maxmin: 30
+      distance_params:
+        D_Rmax: 120
+        D_Mmax: 60
+        D_Mmin: 5
+        D_NZmax: 30
+        D_NZmin: 5
+    enemy_params:
+      angle_params:
+        phi_Rmax: 70
+        phi_Max: 40
+        phi_Maxmin: 20
+      distance_params:
+        D_Rmax: 100
+        D_Mmax: 40
+        D_Mmin: 5
+        D_NZmax: 20
+        D_NZmin: 2
+      init_nums: 3
+    speed_params:
+      D_high: 80
+      V_high: 350
+      D_low: 30
+      V_low: 250
+      V_base: 300
+      
+  optimization_module: &attack_optimization
+    target: expert.optimize.NSGA.NSGAOptimization
+    situation_module: *attack_threat_model
+    bounds:
+      delta_speed: 40
+      delta_height: 1000
+      delta_heading: 30
+      delta_pos: 10
+      abs_speed: [100, 400]
+      abs_height: [3000, 15000]
+      abs_heading: [0, 360]
+      abs_pos_x: [0, 600]  # 北方向坐标
+      abs_pos_y: [0, 600]   # 东方向坐标
+    optimization_params:
+      pop_size: 50
+      n_gen: 100
+  mode: "behavior_tree"  # 运行模式: "optimization" 或 "behavior_tree"
+
+# 防御系统配置（来自 defend_expert.yaml）
+defend_system:
+  target: expert.defend_expertsystem.DefendExpertSystem
+  threat_model: &defend_threat_model
+    target: expert.evalthreat.SingleAir_to_MulitMissile.SingleAirToMultiMissile
+  optimization_module: &defend_optimization
+    target: expert.optimize.DE.DEOptimization
+    bounds:
+      delta_pos: 10.0
+      delta_height: 500.0
+      delta_speed: 20.0
+      delta_heading: 30.0
+      abs_pos_x: [-100, 100]
+      abs_pos_z: [-100, 100]
+      abs_height: [1000, 15000]
+      abs_speed: [150, 400]
+      abs_heading: [0, 360]
+    optimization_params:
+      pop_size: 50
+      F: 0.8
+      CR: 0.7
+      max_iter: 500
+      strategy: "rand/1/bin"
+      tolerance: 1e-6
+  mode: "bt"  # 模式选择: "de差分优化" 或 "bt行为树"
+  system_config:
+    mode: "bt"
+    verbose: true
+    
+    # DE优化模式配置
+    de_config:
+      pop_size: 50
+      F: 0.8
+      CR: 0.7
+      max_iter: 300
+      strategy: "rand/1/bin"
+      tolerance: 1e-6
+      bounds:
+        delta_speed: 40
+        delta_height: 1000
+        delta_heading: 30
+        delta_pos: 50
+        abs_speed: [100, 400]
+        abs_height: [3000, 15000]
+        abs_heading: [0, 360]
+        abs_pos_x: [0, 600]  # 北方向坐标
+        abs_pos_y: [0, 600]   # 东方向坐标
+    
+    # 行为树模式配置
+    bt_config:
+      evasion_distance: 15.0  # 逃逸距离
+      height_gain: 800.0      # 高度提升
+      speed_boost: 1.3        # 速度提升倍数
+      max_height: 15000.0     # 最大高度限制
+      max_speed: 400.0        # 最大速度限制
+
+# 整合专家系统配置
+expert_system:
+  attack_mode: "behavior_tree"
+  defend_mode: "bt"
+  high_threat_threshold: 0.6  # 高威胁阈值（>此值触发防御）
+  low_threat_threshold: 0.3   # 低威胁阈值（<此值视为未锁定）
+  verbose: true
+
+# 帕累托最优解选择策略配置
+selection:
+  strategy: "max_advantage"  # 可选值: dynamic, utopia, first, min_risk, max_advantage
+
+# 专家经验生成器配置
+generator:
+  target: expert.generators.ExperienceGenerator
+  service_address: "tcp://127.0.0.1:60004"
+  scenario_paths:
+    - "D:/Code/luoyang2025/arksim_project/smart_air_arksim/2v2_six_dof.txt"
+  scenario:
+    - "D:/Code/luoyang2025/arksim_project/smart_air_arksim/scenarios/2v2_six_dof.txt"
+  num_episodes: 1           # 收集数据轮次
+  steps_per_env: 80     # 每个环境采样步数
+  dataset_path: "data/global_state_dataset.pkl"  # 更新为pkl格式
+  global_state: true        # 启用全局状态数据集
+  save_interval: 1         # 每10个episode保存一次
+  env_seed: 0              # 环境种子
+  
+  # 战场想定随机化修改器配置
+  scenario_modifier:
+    # 飞机数量配置（用于动态生成平台名称）
+    blue_aircraft_nums: 3
+    red_aircraft_nums: 3
+    
+    # 速度参数配置
+    velocity:
+      north_range: 
+        positive: [600, 1200]   # 向北
+        negative: [-1200, -600] # 向南
+      east_range:
+        positive: [600, 1200]   # 向东  
+        negative: [-1200, -600] # 向西
+      down: 0                   # 天向速度固定为0
+    
+    # 位置参数配置
+    position:
+      latitude_range: [-1.5, 1.5]      # 纬度范围
+      longitude_blue: [-1.5, -0.5]     # 蓝机经度范围
+      longitude_red: [0.5, 1.5]        # 红机经度范围
+    
+    # 高度参数配置
+    altitude_range: [6000, 13000]  # 高度范围 meter
